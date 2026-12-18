@@ -22,26 +22,25 @@ export default function AboutUs() {
       </div>
 
       {/* Top Banner Section */}
-      <div className="relative w-full min-h-[550px] md:min-h-[550px] lg:h-[600px] bg-[#1d0b28] overflow-hidden flex items-center py-12 md:py-0">
+      <div className="relative w-full bg-[#1d0b28] overflow-hidden flex flex-col lg:min-h-[620px] lg:justify-center">
         
         {/* Background Image */}
-        <div className="absolute inset-0 z-0 opacity-40 md:opacity-100">
+        <div className="relative h-[260px] sm:h-[360px] lg:absolute lg:inset-0 lg:h-auto">
           <Image
-            src="https://images.unsplash.com/photo-1596460107916-430662021049?auto=format&fit=crop&q=80&w=2000"
-            alt="Jewellery Craftsmanship"
+            src="/images/bakya-about-silver.png"
+            alt="Illustrative silver anklet, ring and chain arranged on deep purple velvet"
             fill
-            className="object-cover object-right md:object-[75%_center]"
+            className="object-cover object-[85%_55%] lg:object-right"
             sizes="100vw"
-            priority
           />
         </div>
         
         {/* Deep purple gradient overlay for readability */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-t md:bg-gradient-to-r from-[#230532] via-[#230532]/95 md:via-[#230532]/80 to-transparent md:to-[#230532]/10" />
+        <div className="pointer-events-none absolute inset-0 hidden lg:block bg-gradient-to-r from-[#230532] via-[#230532]/85 to-[#230532]/5" />
 
         {/* Content Container */}
-        <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 w-full">
-          <div className="max-w-[600px] lg:max-w-[650px] text-white">
+        <div className="relative z-10 max-w-[1400px] mx-auto px-6 py-10 sm:px-10 lg:px-16 lg:py-14 w-full">
+          <div className="max-w-[600px] lg:max-w-[560px] text-white">
             <h2 className={`${playfair.className} text-[32px] sm:text-4xl lg:text-[44px] font-bold mb-6 md:mb-8 leading-[1.2] tracking-wide`}>
               Crafting Timeless Elegance in Every Detail
             </h2>
