@@ -1,10 +1,13 @@
+import { isTrackingParameter } from '@/lib/url-params';
+import { permanentRedirect, notFound } from 'next/navigation';
+import { generateSeo } from '@/lib/seo/metadata';
 import { getCollection, getCollectionProducts } from '@/lib/shopify/client';
 import FilterSidebar from '@/components/filters/FilterSidebar';
 import InfiniteProductGrid from '@/components/collection/InfiniteProductGrid';
 import { ActiveFilterBar } from '@/components/filters/ActiveFilterBar';
 import { SortDropdown } from '@/components/filters/SortDropdown';
 import type { Metadata } from 'next';
-import { getShopifyHandle, getProductUrl } from '@/lib/routes/index';
+import { getShopifyHandle, getCategorySlug, getProductUrl } from '@/lib/routes/index';
 import { Suspense } from 'react';
 import { COLLECTIONS, COLLECTION_FAQS, SITE } from '@/lib/seo.config';
 import { SchemaScript } from '@/components/seo/SchemaScript';
@@ -25,41 +28,18 @@ function getSeoConfig(category: string) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-    const params = await props.params;
-    const searchParams = await props.searchParams;
-    const hasFilters = Object.keys(searchParams).length > 0;
-    const baseCanonical = `${SITE.domain}/silver-jewellery/${params.category}`;
-
-    const seo = getSeoConfig(params.category);
-    if (seo) {
-        const canonical = `${SITE.domain}/${seo.handle}`;
-        return {
-            title: seo.metaTitle,
-            description: seo.metaDescription,
-            keywords: [...seo.keywords],
-            alternates: { canonical },
-            robots: hasFilters ? { index: false, follow: true } : { index: true, follow: true },
-            openGraph: {
-                title: seo.metaTitle,
-                description: seo.metaDescription,
-                url: canonical,
-                type: 'website',
-            },
-        };
-    }
+    const { category } = await props.params;
+    const search = await props.searchParams;
+    const after = Array.isArray(search.after) ? search.after[0] : search.after;
+    const hasFilters = Object.keys(search).some(key => key !== 'after' && !isTrackingParameter(key));
+    const path = `/silver-jewellery/${category}${after && !hasFilters ? `?after=${encodeURIComponent(after)}` : ''}`;
+    const seo = getSeoConfig(category);
+    if (seo) return generateSeo({ title: seo.metaTitle, description: seo.metaDescription, path, noindex: hasFilters });
     try {
-        const shopifyHandle = getShopifyHandle(params.category);
-        const collection = await getCollection(shopifyHandle);
-        if (!collection) return {};
-        return {
-            title: `${collection.seo?.title || collection.title} | Bakya Silver Jewellery`,
-            description: collection.seo?.description || collection.description,
-            alternates: { canonical: baseCanonical },
-            robots: hasFilters ? { index: false, follow: true } : { index: true, follow: true },
-        };
-    } catch {
-        return {};
-    }
+        const collection = await getCollection(getShopifyHandle(category));
+        if (!collection) return { robots: { index: false } };
+        return generateSeo({ title: collection.seo?.title || collection.title, description: collection.seo?.description || collection.description || `Browse ${collection.title} at Bakya. Compare designs and current prices.`, image: collection.image?.url, path, noindex: hasFilters });
+    } catch { return { robots: { index: false } }; }
 }
 
 function parseFilters(searchParams: { [key: string]: string | string[] | undefined }) {
@@ -67,7 +47,7 @@ function parseFilters(searchParams: { [key: string]: string | string[] | undefin
     const ignoreParams = ['sort', 'q', 'page', 'after'];
 
     for (const [key, value] of Object.entries(searchParams)) {
-        if (ignoreParams.includes(key) || !value) continue;
+        if (ignoreParams.includes(key) || isTrackingParameter(key) || !value) continue;
         if (key === 'price') {
             const priceStr = Array.isArray(value) ? value[0] : value;
             if (priceStr && priceStr.includes('-')) {
@@ -89,6 +69,14 @@ function parseFilters(searchParams: { [key: string]: string | string[] | undefin
 
 export default async function CollectionPage(props: Props) {
     const params = await props.params;
+    const canonicalCategory = getCategorySlug(params.category);
+    if (params.category !== canonicalCategory) {
+        const query = new URLSearchParams();
+        for (const [key, value] of Object.entries(await props.searchParams)) {
+            for (const item of Array.isArray(value) ? value : value ? [value] : []) query.append(key, item);
+        }
+        permanentRedirect(`/silver-jewellery/${canonicalCategory}${query.size ? `?${query}` : ''}`);
+    }
     const searchParams = await props.searchParams;
 
     const filters = parseFilters(searchParams);
@@ -109,7 +97,10 @@ export default async function CollectionPage(props: Props) {
         filters: filters.length > 0 ? filters : undefined,
         sortKey,
         reverse,
+        after: Array.isArray(searchParams.after) ? searchParams.after[0] : searchParams.after,
     });
+
+    if (!collectionData) notFound();
 
     const hasFilters = collectionData?.filters && collectionData.filters.length > 0;
     const productCount = collectionData?.products.length || 0;

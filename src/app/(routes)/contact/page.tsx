@@ -1,20 +1,16 @@
+import { generateSeo } from '@/lib/seo/metadata';
 import { Mail, Phone, MapPin, ShieldCheck, Lock, RefreshCw, Truck, MessageCircle } from 'lucide-react';
 import type { Metadata } from 'next';
 import { SchemaScript } from '@/components/seo/SchemaScript';
 import { webPageSchema, localBusinessSchema } from '@/lib/schema';
 import { SITE } from '@/lib/seo.config';
 
-export const metadata: Metadata = {
-    title: 'Contact Bakya — Tirunelveli Silver Jewellers | WhatsApp & Email',
-    description:
-        'Contact Bakya by Bagyalakshmi Jewellers. WhatsApp, email, or visit our store in Tirunelveli. We help with orders, sizing, custom jewellery & returns.',
-    alternates: { canonical: `${SITE.domain}/contact` },
-    openGraph: {
-        title: 'Contact Bakya — Silver Jewellers, Tirunelveli',
-        description: 'Get in touch with Bakya for orders, sizing help, custom silver jewellery, and returns.',
-        url: `${SITE.domain}/contact`,
-    },
-};
+export const metadata: Metadata = generateSeo({
+  "title": "Contact Bakya | Tirunelveli Store & Jewellery Help",
+  "description": "Contact Bakya for product details, ring and kolusu sizing, or order support. Find our Tirunelveli store address, phone number and email.",
+  "path": "/contact",
+  "image": "/about/bakya-store.jpg"
+});
 
 export default function ContactPage() {
     return (
@@ -263,8 +259,8 @@ export default function ContactPage() {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center max-w-5xl mx-auto">
                         <div className="flex flex-col items-center group">
                             <ShieldCheck className="text-amber-600 mb-4 group-hover:scale-110 transition-transform duration-300" size={32} strokeWidth={1.5} />
-                            <h4 className="font-serif text-stone-900 font-medium mb-1 text-lg">Hallmark Certified</h4>
-                            <p className="text-sm text-stone-500 font-light">100% Guaranteed Purity</p>
+                            <h4 className="font-serif text-stone-900 font-medium mb-1 text-lg">Product Information</h4>
+                            <p className="text-sm text-stone-500 font-light">Check listed purity and material</p>
                         </div>
                         <div className="flex flex-col items-center group">
                             <Lock className="text-amber-600 mb-4 group-hover:scale-110 transition-transform duration-300" size={32} strokeWidth={1.5} />
@@ -273,12 +269,12 @@ export default function ContactPage() {
                         </div>
                         <div className="flex flex-col items-center group">
                             <RefreshCw className="text-amber-600 mb-4 group-hover:scale-110 transition-transform duration-300" size={32} strokeWidth={1.5} />
-                            <h4 className="font-serif text-stone-900 font-medium mb-1 text-lg">Easy Returns</h4>
-                            <p className="text-sm text-stone-500 font-light">Hassle-free process</p>
+                            <h4 className="font-serif text-stone-900 font-medium mb-1 text-lg">Returns & Support</h4>
+                            <p className="text-sm text-stone-500 font-light">Review policy eligibility</p>
                         </div>
                         <div className="flex flex-col items-center group">
                             <Truck className="text-amber-600 mb-4 group-hover:scale-110 transition-transform duration-300" size={32} strokeWidth={1.5} />
-                            <h4 className="font-serif text-stone-900 font-medium mb-1 text-lg">Free Shipping</h4>
+                            <h4 className="font-serif text-stone-900 font-medium mb-1 text-lg">Delivery Options</h4>
                             <p className="text-sm text-stone-500 font-light">Fully Insured Delivery</p>
                         </div>
                     </div>
@@ -296,7 +292,7 @@ export default function ContactPage() {
                                 </span>
                             </summary>
                             <p className="mt-4 text-stone-600 leading-relaxed font-light">
-                                Yes, all our pure silver and precious stone jewellery pieces come with proper certification from recognized laboratories to guarantee authenticity and quality.
+                                Certification details depend on the product. Check the listing and contact Bakya before ordering if you need to confirm a hallmark or supporting documentation.
                             </p>
                         </details>
 
@@ -308,7 +304,7 @@ export default function ContactPage() {
                                 </span>
                             </summary>
                             <p className="mt-4 text-stone-600 leading-relaxed font-light">
-                                We offer a secure and simple return process. If you are not completely satisfied with your purchase, you may return the item in its original, unworn condition within our stated return period.
+                                Review our Return and Refund Policy for eligibility and instructions before ordering. Contact Bakya if you need help with a specific order.
                             </p>
                         </details>
 
@@ -320,7 +316,7 @@ export default function ContactPage() {
                                 </span>
                             </summary>
                             <p className="mt-4 text-stone-600 leading-relaxed font-light">
-                                Absolutely. We specialize in bespoke jewellery design. Our expert artisans will work closely with you to bring your dream design to life, from initial sketches to the final masterpiece.
+                                Contact Bakya with your design requirements. Our team can confirm whether a request is possible, along with the cost and expected timing, before you commit.
                             </p>
                         </details>
 
@@ -332,7 +328,7 @@ export default function ContactPage() {
                                 </span>
                             </summary>
                             <p className="mt-4 text-stone-600 leading-relaxed font-light">
-                                Ready-to-ship items typically arrive within 3-5 business days. Custom orders or personalized pieces may take a bit longer to ensure the meticulous craftsmanship meets our premium standards.
+                                Available delivery options, charges and estimates are shown at checkout. Read our Shipping Policy and contact Bakya if you need help with a particular delivery location.
                             </p>
                         </details>
                     </div>

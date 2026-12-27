@@ -4,10 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Playfair_Display, Montserrat } from 'next/font/google';
+import { playfair, montserrat } from '@/styles/fonts';
 
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['500', '700'] });
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['400', '500', '700'], style: ['normal', 'italic'] });
 
 // ── Inline SVG icons (no external deps) ──────────────────────────────────────
 const CheckCircle = ({ className, size }: { className?: string; size?: number }) => (
@@ -51,7 +49,7 @@ const slides = [
     id: 1,
     label: "NEW ARRIVALS",
     title: "The Silver\nLining",
-    subtitle: "Authentic 92.5 pure silver essentials to elevate your everyday style.",
+    subtitle: "Explore silver essentials to complement your everyday style.",
     image: "https://cdn.shopify.com/s/files/1/0704/8554/0995/files/hero-slide2-_webp.webp?v=1778744185",
     mobileImage: "https://cdn.shopify.com/s/files/1/0704/8554/0995/files/WhatsApp_Image_2026-05-14_at_1.56.07_PM_2.jpg?v=1778747267",
     overlayFrom: "rgba(45, 18, 65, 0.75)",
@@ -70,8 +68,8 @@ const slides = [
 ];
 
 const TRUST_BADGES = [
-  "92.5 BIS Certified",
-  "7-Day Returns",
+  "Product Details Available",
+  "Since 1997",
   "Secure Payments",
 ];
 
@@ -297,7 +295,7 @@ const Hero = () => {
                 )}
 
                 {/* Heading — word-by-word stagger */}
-                <motion.h1
+                <motion.h2
                   className={`${playfair.className} leading-[1.05] mb-[12px] text-[42px] sm:text-[52px] lg:text-[64px] font-bold text-white`}
                   variants={headingVariants}
                 >
@@ -314,7 +312,7 @@ const Hero = () => {
                       ))}
                     </span>
                   ))}
-                </motion.h1>
+                </motion.h2>
 
                 {/* Subtitle */}
                 <motion.p

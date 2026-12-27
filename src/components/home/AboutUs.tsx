@@ -1,17 +1,15 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { Playfair_Display, Montserrat } from "next/font/google";
+import { playfair, montserrat } from '@/styles/fonts';
 
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["300", "400", "500", "600"] });
 
 export default function AboutUs() {
   return (
-    <section className="w-full flex flex-col mt-8 md:mt-16">
+    <section className="w-full flex flex-col">
       
       {/* Title above banner */}
-      <div className="flex justify-center items-center mb-8 md:mb-12">
+      <div className="flex justify-center items-center mb-6 md:mb-8">
         <div className="flex items-center gap-3 md:gap-4">
           <span className="text-[#230532] text-[23px] leading-none">✦</span>
           <h2 className={`${playfair.className} text-[#230532] text-3xl md:text-[42px] font-bold tracking-wide`}>

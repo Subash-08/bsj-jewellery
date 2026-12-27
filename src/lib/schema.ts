@@ -20,10 +20,10 @@ export function organizationSchema() {
       areaServed: 'IN',
       availableLanguage: ['English', 'Tamil'],
     },
-    sameAs: Object.values(SITE.social).filter((v): v is string => typeof v === 'string' && v.startsWith('http')),
+    sameAs: Object.values(SITE.social).filter(v => v.startsWith('https://')),
     foundingDate: String(SITE.foundingYear),
     description:
-      'Handcrafted BIS hallmarked silver jewellery from Tirunelveli since 1997',
+      'Silver jewellery from Bakya by Bagyalakshmi Jewellers, Tirunelveli, since 1997',
   }
 }
 
@@ -141,6 +141,8 @@ export function productSchema(product: {
   availability?: 'InStock' | 'OutOfStock'
   ratingValue?: number
   reviewCount?: number
+  material?: string
+  variants?: Array<{ sku?: string | null; price: { amount: string; currencyCode: string }; availableForSale: boolean }>
   merchantReturnLink?: string
   reviews?: Array<{ author: string; datePublished: string; body: string; ratingValue: number }>
 }) {
@@ -153,7 +155,7 @@ export function productSchema(product: {
     sku: product.sku,
     ...(product.mpn ? { mpn: product.mpn } : {}),
     ...(product.gtin13 ? { gtin13: product.gtin13 } : {}),
-    ...(product.weightGrams
+    ...(product.weightGrams && Number.isFinite(product.weightGrams) && product.weightGrams > 0
       ? {
           weight: {
             '@type': 'QuantitativeValue',
@@ -166,10 +168,18 @@ export function productSchema(product: {
       '@type': 'Brand',
       name: SITE.name,
     },
-    material: 'Sterling Silver',
+    ...(product.material ? { material: product.material } : {}),
     category: product.category,
     url: product.url,
-    offers: {
+    offers: product.variants?.length ? product.variants.map(variant => ({
+      '@type': 'Offer',
+      ...(variant.sku ? { sku: variant.sku } : {}),
+      price: variant.price.amount,
+      priceCurrency: variant.price.currencyCode,
+      availability: `https://schema.org/${variant.availableForSale ? 'InStock' : 'OutOfStock'}`,
+      url: product.url,
+      seller: { '@id': `${SITE.domain}/#organization` },
+    })) : {
       '@type': 'Offer',
       price: product.price,
       priceCurrency: product.currency ?? 'INR',
@@ -179,56 +189,8 @@ export function productSchema(product: {
         '@type': 'Organization',
         name: SITE.fullName,
       },
-      priceValidUntil: '2027-12-31',
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        returnPolicyCategory:
-          'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 7,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        ...(product.merchantReturnLink
-          ? { merchantReturnLink: product.merchantReturnLink }
-          : { merchantReturnLink: `${SITE.domain}/return-refund-policy` }),
-      },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: 0,
-          currency: 'INR',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'IN',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          businessDays: {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: [
-              'Monday',
-              'Tuesday',
-              'Wednesday',
-              'Thursday',
-              'Friday',
-              'Saturday',
-            ],
-          },
-          cutoffTime: '16:00:00+05:30',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 2,
-            unitCode: 'DAY',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 2,
-            maxValue: 5,
-            unitCode: 'DAY',
-          },
-        },
-      },
+
+
     },
     ...(product.ratingValue && product.reviewCount
       ? {
@@ -325,18 +287,7 @@ export function collectionPageSchema(opts: {
           name: p.name,
           url: productUrl,
           image: p.image,
-          item: {
-            '@type': 'Product',
-            name: p.name,
-            url: productUrl,
-            image: p.image,
-            offers: {
-              '@type': 'Offer',
-              price: p.price,
-              priceCurrency: 'INR',
-              availability: 'https://schema.org/InStock',
-            },
-          },
+
         }
       }),
     },

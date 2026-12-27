@@ -1,7 +1,8 @@
+import { generateSeo } from '@/lib/seo/metadata';
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Playfair_Display, Montserrat } from 'next/font/google'
+import { playfair, montserrat } from '@/styles/fonts';
 import { getCollectionUrl } from '@/lib/routes'
 import { SITE } from '@/lib/seo.config'
 import { SchemaScript } from '@/components/seo/SchemaScript'
@@ -13,22 +14,13 @@ import { filterDisplayCollections } from '@/lib/shopify/collections.config'
 import { mockProducts } from '@/lib/shopify/mock'
 import HelpSection from '@/components/home/HelpSection'
 
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'] })
 
-export const metadata: Metadata = {
-  title: 'Shop Silver Jewellery Online | 92.5 BIS Hallmarked | Bakya Tirunelveli',
-  description:
-    'Explore handcrafted 92.5 BIS hallmarked silver jewellery at Bakya. Shop kolusu, bracelets, chains, pendants and rings. Trusted since 1997. Ships across Tamil Nadu.',
-  alternates: { canonical: 'https://www.bakya.in/silver-jewellery' },
-  openGraph: {
-    title: 'Shop Silver Jewellery | Bakya — Tirunelveli Since 1997',
-    description:
-      'Handcrafted 92.5 silver kolusu, bracelets, chains, pendants & rings. BIS hallmarked. Ships Tamil Nadu.',
-    url: 'https://www.bakya.in/silver-jewellery',
-    images: [{ url: '/og-collections.jpg', width: 1200, height: 630 }],
-  },
-}
+export const metadata: Metadata = generateSeo({
+  "title": "Shop Silver Jewellery Online | Kolusu, Rings & Chains",
+  "description": "Explore silver anklets, rings, chains, bracelets and pendants from Bakya, Tirunelveli. Compare designs, sizes, listed purity and current prices online.",
+  "path": "/silver-jewellery",
+  "image": "/og-default.jpg"
+});
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
@@ -37,7 +29,7 @@ const CATEGORIES = [
     num: '01',
     name: 'Silver Kolusu',
     tagline: 'Bridal & daily wear · 90 & 92.5 silver',
-    badge: '90 & 92.5 Silver',
+    badge: 'See Product Purity',
     image: 'https://images.unsplash.com/photo-1602752250013-1a067ed776c8?auto=format&fit=crop&q=80&w=800',
     handle: 'anklet',
     featured: true,
@@ -53,7 +45,7 @@ const CATEGORIES = [
     num: '02',
     name: 'Silver Rings',
     tagline: '16 designs — stones, hearts & more',
-    badge: '92.5 Sterling Silver',
+    badge: 'See Product Purity',
     image: 'https://images.unsplash.com/photo-1605100804763-247f67b6348e?auto=format&fit=crop&q=80&w=600',
     handle: 'ring',
     featured: false,
@@ -69,7 +61,7 @@ const CATEGORIES = [
     num: '03',
     name: 'Silver Chains',
     tagline: '10 designs for men, women & kids',
-    badge: '92.5 Sterling Silver',
+    badge: 'See Product Purity',
     image: 'https://images.unsplash.com/photo-1599643478514-4a4e0f69a1ba?auto=format&fit=crop&q=80&w=600',
     handle: 'chain',
     featured: false,
@@ -85,7 +77,7 @@ const CATEGORIES = [
     num: '04',
     name: 'Silver Pendants',
     tagline: '12 religious & daily wear designs',
-    badge: '92.5 Gold Plated',
+    badge: 'See Product Finish',
     image: 'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&q=80&w=600',
     handle: 'pendant',
     featured: false,
@@ -101,7 +93,7 @@ const CATEGORIES = [
     num: '05',
     name: 'Silver Bracelets',
     tagline: '4 handcrafted gifting designs',
-    badge: '92.5 Sterling Silver',
+    badge: 'See Product Purity',
     image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=600',
     handle: 'bracelet',
     featured: false,
@@ -230,9 +222,9 @@ export default async function CollectionsPage() {
       <SchemaScript
         schema={[
           collectionPageSchema({
-            name: 'Shop Pure Silver Jewellery Online — Handcrafted Since 1997',
+            name: 'Shop Silver Jewellery Online Online — Handcrafted Since 1997',
             description:
-              'Handcrafted 92.5 BIS hallmarked silver jewellery from Tirunelveli since 1997. Shop kolusu, bracelets, chains, pendants and rings.',
+              'Silver jewellery from Tirunelveli since 1997. Shop kolusu, bracelets, chains, pendants and rings.',
             url: `${SITE.domain}/silver-jewellery`,
             products: schemaProducts,
             breadcrumbs: [
@@ -244,7 +236,7 @@ export default async function CollectionsPage() {
             type: 'CollectionPage',
             name: 'Shop Silver Jewellery Online | Bakya Tirunelveli',
             description:
-              'Handcrafted 92.5 BIS hallmarked silver jewellery from Tirunelveli since 1997.',
+              'Silver jewellery from Tirunelveli since 1997.',
             url: `${SITE.domain}/silver-jewellery`,
           }),
         ]}
@@ -290,7 +282,7 @@ export default async function CollectionsPage() {
             </div>
 
             <h1 className={`${playfair.className} text-white text-[38px] md:text-[64px] font-bold leading-[1.1] tracking-wide mb-3`}>
-              Pure Silver Jewellery
+              Silver Jewellery Online
             </h1>
             <p className={`${playfair.className} text-[#EAE2F0]/80 text-[18px] md:text-[26px] font-normal italic mb-8`}>
               Handcrafted in Tirunelveli
@@ -298,7 +290,7 @@ export default async function CollectionsPage() {
 
             <div className="inline-flex items-center justify-center px-6 py-2 border border-[#D4AF37]/30 rounded-full bg-white/5 backdrop-blur-sm">
               <p className={`${montserrat.className} text-[#EAE2F0]/70 text-[9px] md:text-[10px] uppercase tracking-[0.25em]`}>
-                BIS Hallmarked 92.5 Silver &nbsp;<span className="text-[#D4AF37] mx-1">✦</span>&nbsp; Ships Across Tamil Nadu
+                Product Details Available &nbsp;<span className="text-[#D4AF37] mx-1">✦</span>&nbsp; Ships Across Tamil Nadu
               </p>
             </div>
           </div>
@@ -307,7 +299,7 @@ export default async function CollectionsPage() {
           <div className="border-t border-white/10 bg-black/10 backdrop-blur-md">
             <div className={`${montserrat.className} max-w-[1280px] mx-auto px-4 py-4 flex items-center justify-center flex-wrap gap-x-10 gap-y-3`}>
               {[
-                'BIS Hallmarked 92.5 Silver',
+                'Product Details Available',
                 'Handcrafted in Tirunelveli',
                 'Ships Across Tamil Nadu',
                 'Trusted Since 1997',
@@ -325,9 +317,7 @@ export default async function CollectionsPage() {
 
           {/* SEO intro */}
           <p className={`${montserrat.className} text-stone-500 hidden text-[13px] md:text-[15px] max-w-3xl mx-auto text-center leading-loose mb-16 md:mb-24`}>
-            Bakya is Tirunelveli's trusted silver jewellery brand — crafting BIS hallmarked 92.5 silver
-            kolusu, rings, chains, pendants and bracelets since 1997. Every piece is certified,
-            handcrafted, and shipped across Tamil Nadu.
+            Explore Bakya silver kolusu, rings, chains, pendants and bracelets. Check each product page for its listed material, purity, size and weight.
           </p>
 
           {/* ══════════════════════════════════════════════════════ */}

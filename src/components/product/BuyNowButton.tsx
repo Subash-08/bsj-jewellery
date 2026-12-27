@@ -1,5 +1,6 @@
 "use client";
 
+import { trackBeginCheckout } from '@/lib/analytics';
 import { useState } from 'react';
 import { Zap, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -37,6 +38,7 @@ export default function BuyNowButton({ variantId, quantity, availableForSale }: 
             }
 
             // Redirect to Shopify checkout — this does NOT touch localStorage cartId
+            trackBeginCheckout([{ item_id: variantId, quantity }]);
             window.location.href = data.checkoutUrl;
         } catch (error) {
             console.error('Buy Now error:', error);

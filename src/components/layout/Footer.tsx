@@ -9,6 +9,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import NewsletterForm from "./NewsletterForm";
+import { SITE } from "@/lib/seo.config";
 
 const TRUST_BADGES = [
   { icon: Award, label: "Product Details Available" },
@@ -83,7 +84,7 @@ export default function Footer() {
             </div>
             <div className="flex items-center gap-4 mt-2">
               <a
-                href="https://www.instagram.com/bakya.jewels"
+                href={SITE.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Bakya on Instagram"
@@ -97,9 +98,10 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="#"
-                aria-label="Bakya on Facebook (coming soon)"
-                title="Coming soon"
+                href={SITE.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Bakya on Facebook"
                 className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-amber-500 hover:border-amber-500 transition-colors"
               >
                 {/* Facebook icon */}
@@ -108,9 +110,10 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="#"
-                aria-label="Bakya on WhatsApp (coming soon)"
-                title="Coming soon"
+                href={`https://wa.me/${SITE.social.whatsapp.replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact Bakya on WhatsApp"
                 className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-amber-500 hover:border-amber-500 transition-colors"
               >
                 <MessageCircle className="w-5 h-5" />

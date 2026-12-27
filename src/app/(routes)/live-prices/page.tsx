@@ -1,29 +1,14 @@
 "use client";
 
-import { useState, useEffect } from 'react';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 
 export default function LivePricesPage() {
-    const [prices, setPrices] = useState({
+    const prices = {
         gold24k: 6250,
         gold22k: 5730,
         gold18k: 4688,
         silver: 78.50,
-    });
-
-    // Simulate live price updates
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setPrices(prev => ({
-                gold24k: prev.gold24k + (Math.random() - 0.5) * 10,
-                gold22k: prev.gold22k + (Math.random() - 0.5) * 10,
-                gold18k: prev.gold18k + (Math.random() - 0.5) * 10,
-                silver: prev.silver + (Math.random() - 0.5) * 0.5,
-            }));
-        }, 3000);
-
-        return () => clearInterval(interval);
-    }, []);
+    };
 
     const priceItems = [
         { label: '24K Gold', price: prices.gold24k, unit: '₹/gram', trend: 'up' },
@@ -39,10 +24,11 @@ export default function LivePricesPage() {
                     <div className="mb-8 text-center">
                         <div className="inline-flex items-center gap-2 bg-red-50 text-red-600 px-4 py-2 rounded-full mb-4">
                             <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-                            <span className="text-sm font-bold uppercase">Live Rates</span>
+                            <span className="text-sm font-bold uppercase">Demonstration</span>
                         </div>
-                        <h1 className="text-4xl font-serif font-bold text-gray-900 mb-4">Today's Gold & Silver Rates</h1>
-                        <p className="text-gray-600">Updated in real-time | Last updated: {new Date().toLocaleTimeString()}</p>
+                        <h1 className="text-4xl font-serif font-bold text-gray-900 mb-4">Illustrative Gold & Silver Rates</h1>
+                <p className="text-sm text-amber-800 my-4">These are demonstration figures, not current market rates or a price quote. Please use the listed product prices or contact Bakya for current pricing.</p>
+                        <p className="text-gray-600">Figures shown here are examples only.</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
@@ -63,7 +49,7 @@ export default function LivePricesPage() {
                                     ₹{item.price.toFixed(2)}
                                 </div>
                                 <div className={`text-sm mt-2 ${item.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
-                                    {item.trend === 'up' ? '+' : '-'}₹{(Math.random() * 10).toFixed(2)} today
+                                    Illustrative figure
                                 </div>
                             </div>
                         ))}

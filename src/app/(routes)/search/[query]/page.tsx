@@ -1,11 +1,6 @@
-type Props = {
-    params: { query: string };
-};
-
-export default function SearchResultsPage({ params }: Props) {
-    return (
-        <main>
-            <h1>Results for {decodeURIComponent(params.query)}</h1>
-        </main>
-    );
+import { permanentRedirect } from 'next/navigation';
+import { getSearchUrl } from '@/lib/routes';
+export default async function SearchAliasPage({ params }: { params: Promise<{ query: string }> }) {
+    const { query } = await params;
+    permanentRedirect(getSearchUrl(query));
 }

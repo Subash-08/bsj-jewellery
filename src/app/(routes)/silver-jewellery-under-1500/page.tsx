@@ -1,6 +1,7 @@
+import { generateSeo } from '@/lib/seo/metadata';
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { Playfair_Display, Montserrat } from 'next/font/google'
+import { playfair, montserrat } from '@/styles/fonts';
 import { SITE } from '@/lib/seo.config'
 import { faqSchema, collectionPageSchema, breadcrumbSchema } from '@/lib/schema'
 import { SchemaScript } from '@/components/seo/SchemaScript'
@@ -9,56 +10,24 @@ import { getCollectionProducts } from '@/lib/shopify/client'
 import { ProductCard } from '@/components/product/ProductCard'
 import { ProductGridMixedLayout } from '@/components/collection-showcase/ProductGridMixedLayout'
 
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '600', '700'] })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'] })
 
 const PAGE_URL = `${SITE.domain}/silver-jewellery-under-1500`
 
-export const metadata: Metadata = {
-  title: 'Silver Jewellery Under ₹1,500 | 92.5 BIS Hallmarked | Bakya',
-  description:
-    'Buy genuine 92.5 BIS hallmarked silver jewellery under ₹1,500 — rings, pendants & chains for women. Not silver-plated. Handcrafted in Tirunelveli. Ships Tamil Nadu.',
-  alternates: { canonical: PAGE_URL },
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: 'Silver Jewellery Under ₹1,500 | 92.5 BIS Hallmarked | Bakya',
-    description:
-      'Genuine 92.5 BIS hallmarked silver rings, pendants & chains under ₹1,500. Not silver-plated. Handcrafted in Tirunelveli since 1997.',
-    url: PAGE_URL,
-  },
-}
-
-const QUICK_ANSWER =
-  "Bakya's genuine 92.5 BIS hallmarked silver jewellery under ₹1,500 includes: silver rings (₹1,000–₹1,499), religious pendants (₹800–₹1,499), and thin silver chains (₹1,200–₹1,499). All are certified sterling silver — not silver-plated brass."
-
-const INTRO =
-  "Finding real 92.5 BIS hallmarked silver jewellery under ₹1,500 is challenging because most pieces in this price range are silver-plated brass — not genuine silver. At Bakya, we offer authentic 92.5 sterling silver in three categories under ₹1,500: silver rings (lightweight 1.5–2.5g designs priced ₹1,000–₹1,499), religious pendants in gold-plated 92.5 silver (₹800–₹1,499), and ball and snake design chains for kids and slim women's chains (₹1,200–₹1,499). Every piece carries a BIS hallmark with HUID — verifiable on the BIS CARE mobile app. Handcrafted in Tirunelveli by Bakya since 1997."
+export const metadata: Metadata = generateSeo({"title": "Silver Jewellery Under ₹1,500 | Rings & Pendants", "description": "Explore Bakya silver jewellery listed at ₹1,500 or less. Compare available rings, pendants and chains; check final charges and availability at checkout.", "path": "/silver-jewellery-under-1500"})
 
 const FAQS = [
   {
-    q: 'Is silver jewellery under ₹1,500 real silver?',
-    a: 'At Bakya, yes. All our jewellery — including pieces under ₹1,500 — is made in 92.5 BIS hallmarked sterling silver with HUID certification. Most online sellers in this price range sell silver-plated brass. The difference is that genuine silver carries a BIS hallmark verifiable on the BIS CARE app.',
+    "q": "Which products appear in this selection?",
+    "a": "This page shows selected products with a listed starting price of ₹1,500 or less. Other variants may cost more. Prices and availability can change."
   },
   {
-    q: 'What silver jewellery can I buy under ₹1,500?',
-    a: 'Under ₹1,500 from Bakya: silver rings (plain, heart, single stone — ₹1,000–₹1,499), religious pendants (Ganesha, Trishul, Cross, Islamic — ₹800–₹1,499), and thin silver chains for kids or minimalist women (₹1,200–₹1,499). All in 92.5 BIS hallmarked silver.',
+    "q": "Does the ₹1,500 budget include delivery?",
+    "a": "The selection uses the listed product price. Check the final total, shipping charges and applicable taxes at checkout."
   },
   {
-    q: 'How do I verify that silver jewellery is genuine?',
-    a: 'Look for a BIS hallmark on the piece — a six-sided seal with 925 marking and a HUID alphanumeric code. Download the BIS CARE app, enter the HUID, and verify the piece is registered as genuine 92.5 silver. Every Bakya piece has this.',
-  },
-  {
-    q: 'Why does silver jewellery under ₹1,500 seem cheap?',
-    a: 'Genuine silver jewellery in this price range is lightweight — typically 1.5–5 grams. The low price reflects the small weight of silver, not compromised quality. A 2-gram ring in 92.5 silver contains 1.85 grams of pure silver — value that silver-plated pieces cannot match.',
-  },
-  {
-    q: 'Can I gift silver jewellery under ₹1,500?',
-    a: 'Yes — silver pendants (₹800–₹1,499) are our most-gifted items in this price range. A Vinayagar (Ganesha) or Cross pendant for a naming ceremony or religious occasion is meaningful, certified, and thoughtfully packaged.',
-  },
-  {
-    q: 'Does Bakya offer silver for kids under ₹1,500?',
-    a: 'Yes. Our thin silver ball chain (14-inch, for kids) and small stone rings are available under ₹1,500. Contact us on WhatsApp to confirm current stock for kids\' sizes.',
-  },
+    "q": "How can I confirm silver purity?",
+    "a": "Read the material and purity details on the individual product page. Ask Bakya for any certification details you need before purchasing."
+  }
 ]
 
 export default async function SilverJewelleryUnder1500Page() {
@@ -79,9 +48,8 @@ export default async function SilverJewelleryUnder1500Page() {
       <SchemaScript
         schema={[
           collectionPageSchema({
-            name: 'Silver Jewellery Under ₹1,500 — 92.5 BIS Hallmarked | Bakya',
-            description:
-              'Genuine 92.5 BIS hallmarked silver rings, pendants & chains under ₹1,500.',
+            name: "Silver Jewellery Under ₹1,500 | Rings & Pendants",
+            description: "Explore Bakya silver jewellery listed at ₹1,500 or less. Compare available rings, pendants and chains; check final charges and availability at checkout.",
             url: PAGE_URL,
             products: [],
           }),
@@ -105,10 +73,10 @@ export default async function SilverJewelleryUnder1500Page() {
             </p>
           </nav>
           <h1 className={`${playfair.className} text-white text-2xl md:text-[38px] font-bold max-w-3xl mx-auto leading-tight`}>
-            Silver Jewellery Under ₹1,500 — 92.5 BIS Hallmarked
+            Silver Jewellery Under ₹1,500
           </h1>
           <p className={`${montserrat.className} text-[#EAE2F0]/70 text-[13px] mt-3 max-w-xl mx-auto`}>
-            Genuine sterling silver — not silver-plated. Verified with HUID.
+            Explore selected designs within your product budget.
           </p>
         </div>
 
@@ -120,7 +88,7 @@ export default async function SilverJewelleryUnder1500Page() {
               Genuine Silver Under &#8377;1,500
             </h2>
             <p className={`${montserrat.className} text-stone-600 text-[13px] md:text-[14px] leading-relaxed max-w-2xl mx-auto`}>
-              Real 92.5 BIS hallmarked sterling silver — not silver-plated. Every piece HUID verified.
+              Compare listed prices, sizes, materials and purity. Final charges are shown at checkout.
             </p>
           </div>
 
@@ -135,8 +103,8 @@ export default async function SilverJewelleryUnder1500Page() {
                     position: 3,
                     type: "collection-story",
                     content: {
-                      title: "92.5 BIS Certified",
-                      description: "Every piece carries a HUID hallmark verifiable on the BIS CARE app. Genuine silver at every price point.",
+                      title: "Know Your Product",
+                      description: "Read the listed material, purity, dimensions and weight before choosing a piece.",
                     }
                   },
                   {
@@ -163,10 +131,8 @@ export default async function SilverJewelleryUnder1500Page() {
               How to verify genuine silver
             </p>
             <p className={`${montserrat.className} text-amber-700 text-[13px] leading-relaxed`}>
-              Every Bakya piece carries a BIS hallmark with a HUID (Hallmark Unique Identification) code.
-              Download the <strong>BIS CARE app</strong>, enter the HUID printed on your jewellery, and
-              instantly verify it is registered as 92.5 certified sterling silver. Silver-plated pieces
-              will not have this code.
+              Check the material, purity and available certification information on each product page.
+              Contact Bakya before purchase if you need help confirming a detail.
             </p>
           </div>
 

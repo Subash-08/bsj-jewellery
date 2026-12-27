@@ -1,3 +1,5 @@
+import { seoTitle, seoDescription } from '@/lib/seo/metadata';
+import { serializeJsonLd } from '@/components/seo/SchemaScript';
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
@@ -23,16 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug)
   if (!post || post.status !== 'published') return {}
 
-  const title = post.seo?.metaTitle ?? post.title
-  const description = post.seo?.metaDescription ?? post.excerpt
+  const title = seoTitle(post.seo?.metaTitle?.trim() || post.title)
+  const description = seoDescription(post.seo?.metaDescription?.trim() || post.excerpt)
   const url = post.seo?.canonicalUrl ?? `${SITE.domain}/blog/${slug}`
-  const socialImage = post.seo?.ogImage || post.coverImage
+  const socialImage = post.seo?.ogImage || post.coverImage || '/og-blog.jpg'
   const imageUrl = socialImage.startsWith('http')
     ? socialImage
     : `${SITE.domain}${socialImage}`
 
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: post.tags.join(', '),
     // Robots directives — max-snippet/-image allows AI overviews and snippets
@@ -68,7 +70,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.seo?.ogTitle || title,
       description: post.seo?.ogDescription || description,
       images: socialImage ? [imageUrl] : undefined,
-      site: '@bakya_jewels',
     },
   }
 }
@@ -127,7 +128,7 @@ export default async function BlogPostPage({ params }: Props) {
         } catch (e) { }
       });
       if (allFaqs.length > 0) {
-        faqSchemaJson = JSON.stringify(faqSchema(allFaqs));
+        faqSchemaJson = serializeJsonLd(faqSchema(allFaqs));
       }
     }
   }
@@ -136,11 +137,11 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(postSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(postSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(crumbSchema) }}
       />
       {faqSchemaJson && (
         <script

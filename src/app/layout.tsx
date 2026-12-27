@@ -1,4 +1,4 @@
-import { Inter } from 'next/font/google';
+import { inter } from '@/styles/fonts';
 import './globals.css';
 import { CartProvider } from '@/context/CartProvider';
 import { SessionProvider } from '@/context/SessionProvider';
@@ -14,7 +14,6 @@ import { organizationSchema, localBusinessSchema, websiteSchema } from '@/lib/sc
 import { Analytics } from '@/components/analytics/Analytics';
 import StorefrontChrome from '@/components/layout/StorefrontChrome';
 
-const inter = Inter({ subsets: ['latin'] });
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -26,15 +25,13 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.bakya.in'),
   title: {
     default: 'Bakya — Silver Kolusu, Chains, Bracelets & Rings | Since 1997',
-    template: '%s | Bakya Silver Jewellery',
+    template: '%s | Bakya',
   },
   description:
     'Bakya by Bagyalakshmi Jewellers — handcrafted silver jewellery from Tirunelveli since 1997. Explore silver kolusu, chains, bracelets, pendants and rings online.',
   keywords: [
     'silver kolusu',
     'silver jewellery Tamil Nadu',
-    '92.5 silver',
-    'BIS hallmarked silver',
     'Tirunelveli jewellers',
     'silver anklets women',
   ],
@@ -80,14 +77,9 @@ export const metadata: Metadata = {
     description:
       'Handcrafted silver kolusu, bracelets, chains, pendants and rings from Tirunelveli. Trusted since 1997.',
     images: ['/og-default.jpg'],
-    site: '@bakya_jewels',
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? '',
-  },
-  alternates: {
-    canonical: 'https://www.bakya.in',
-    languages: { 'en-IN': 'https://www.bakya.in' },
   },
   other: {
     'geo.region': 'IN-TN',
@@ -154,7 +146,6 @@ export default async function RootLayout({
     <html lang="en-IN">
       <head>
         <link rel="preconnect" href="https://cdn.shopify.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://connect.facebook.net" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.clarity.ms" />

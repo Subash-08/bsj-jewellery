@@ -1,3 +1,4 @@
+import { generateSeo } from '@/lib/seo/metadata';
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { SITE } from '@/lib/seo.config'
@@ -16,7 +17,7 @@ interface Props {
   searchParams: Promise<{ page?: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { category: slug } = await params
   const category = slugToCategory(slug)
   if (!category) return {}
@@ -25,25 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `All articles about ${category} from the Bakya Journal — silver jewellery guides from Tirunelveli.`
   const url = `${SITE.domain}/blog/category/${slug}`
 
-  return {
-    title,
-    description,
-    robots: { index: true, follow: true },
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: SITE.name,
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary',
-      title,
-      description,
-      site: '@bakya_jewels',
-    },
-  }
+  const { page: raw } = await searchParams;
+  const page = raw === undefined ? 1 : Number(raw);
+  const { meta } = getPostsByCategory(category, 1);
+  if (!Number.isSafeInteger(page) || page < 1 || page > meta.totalPages) return { robots: { index: false } };
+  return generateSeo({ title: page > 1 ? `${title} — Page ${page}` : title, description, path: `${url}${page > 1 ? `?page=${page}` : ''}`, image: '/og-blog.jpg' });
 }
 
 export default async function BlogCategoryPage({ params, searchParams }: Props) {
@@ -52,8 +39,10 @@ export default async function BlogCategoryPage({ params, searchParams }: Props) 
   if (!category) notFound()
 
   const { page: pageParam } = await searchParams
-  const page = Math.max(1, parseInt(pageParam ?? '1', 10))
+  const page = pageParam === undefined ? 1 : Number(pageParam)
+  if (!Number.isSafeInteger(page) || page < 1) notFound()
   const { posts, meta } = getPostsByCategory(category, page)
+  if (page > meta.totalPages) notFound()
 
   return (
     <main className="bg-white min-h-screen pt-32 pb-20">

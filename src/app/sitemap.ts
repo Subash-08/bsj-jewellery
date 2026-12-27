@@ -1,85 +1,56 @@
-import type { MetadataRoute } from 'next'
-import { SITE } from '@/lib/seo.config'
-import { getProducts, getCollections } from '@/lib/shopify/client'
-import { getProductUrl } from '@/lib/routes/index'
-import { getPaginatedPosts } from '@/lib/blog'
+import type { MetadataRoute } from 'next';
+import type { Product } from '@/types/shopify/product';
+import { SITE } from '@/lib/seo.config';
+import { getProducts } from '@/lib/shopify/client';
+import { getProductUrl, getPrimaryCollectionHandle } from '@/lib/routes';
+import { getPublishedPosts } from '@/lib/blog';
+import { categoryToSlug } from '@/types/blog';
 
-import { filterDisplayCollections } from '@/lib/shopify/collections.config'
+export const revalidate = 3600;
 
-export const revalidate = 3600
+function modified(value?: string) {
+    return value && Number.isFinite(Date.parse(value)) ? { lastModified: value } : {};
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = SITE.domain
-  const now = new Date().toISOString()
-
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: base, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${base}/silver-jewellery/anklets`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/silver-jewellery/bracelets`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/silver-jewellery/chains`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/silver-jewellery/pendants`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/silver-jewellery/rings`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/silver-jewellery`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${base}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/size-guide`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${base}/live-prices`, lastModified: now, changeFrequency: 'daily', priority: 0.6 },
-    { url: `${base}/privacy-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${base}/terms-of-service`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${base}/shipping-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${base}/return-refund-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
-  ]
-
-  let productPages: MetadataRoute.Sitemap = []
-  try {
-    const collections = await getCollections()
-    const displayCollections = filterDisplayCollections(collections)
-    const collectionHandles = displayCollections
-      .map((c: { handle: string }) => c.handle)
-      .filter(Boolean)
-
-    let allProducts: any[] = []
-    let hasNextPage = true
-    let cursor: string | undefined = undefined
-
-    while (hasNextPage) {
-      const productResult = await getProducts({ after: cursor })
-      allProducts = [...allProducts, ...(productResult.products ?? [])]
-      
-      hasNextPage = productResult.pageInfo?.hasNextPage ?? false
-      cursor = productResult.pageInfo?.endCursor ?? undefined
+    const paths = [
+        '', '/silver-jewellery', '/silver-jewellery/anklets', '/silver-jewellery/bracelets',
+        '/silver-jewellery/chains', '/silver-jewellery/pendants', '/silver-jewellery/rings',
+        '/about', '/contact', '/size-guide', '/privacy-policy', '/terms-of-service',
+        '/shipping-policy', '/return-refund-policy', '/daily-wear-silver-jewellery',
+        '/temple-silver-jewellery', '/silver-gifts-for-women', '/silver-jewellery-under-1500',
+        '/silver-jewellery/anklets/bridal-kolusu', '/silver-jewellery/rings/under-2000',
+        '/silver-jewellery/rings/heart-rings', '/silver-jewellery/bracelets/gifting',
+        '/silver-jewellery/chains/mens-chains', '/silver-jewellery/pendants/religious',
+    ];
+    // Omit lastModified where a reliable content timestamp is unavailable.
+    const pages: MetadataRoute.Sitemap = paths.map(path => ({ url: `${SITE.domain}${path}`, changeFrequency: 'weekly', priority: path ? 0.7 : 1 }));
+    try {
+        const products: Product[] = [];
+        const cursors = new Set<string>();
+        let after: string | undefined;
+        while (true) {
+            const result = await getProducts({ after });
+            products.push(...result.products);
+            const next = result.pageInfo.endCursor;
+            if (!result.pageInfo.hasNextPage || !next || cursors.has(next)) break;
+            cursors.add(next);
+            after = next;
+        }
+        pages.push(...products.map(product => ({
+            url: `${SITE.domain}${getProductUrl(product.handle, getPrimaryCollectionHandle(product))}`,
+            ...modified(product.updatedAt), changeFrequency: 'weekly' as const, priority: 0.8,
+        })));
+    } catch (error) {
+        console.error('[sitemap] Unable to load Shopify products', error instanceof Error ? error.message : 'Unknown error');
     }
-
-    productPages = allProducts.map((p: any) => {
-      const productCollectionHandle = p.collections?.edges?.[0]?.node?.handle || 'all'
-      return {
-        url: `${base}${getProductUrl(p.handle, productCollectionHandle)}`,
-        lastModified: p.updatedAt ?? now,
-        changeFrequency: 'weekly' as const,
-        priority: 0.8,
-      }
-    })
-  } catch {
-    // fall through with static pages only
-  }
-
-  let blogPages: MetadataRoute.Sitemap = [
-    { url: `${base}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-  ]
-  try {
-    const { posts } = getPaginatedPosts(1, 1000)
-    blogPages = [
-      { url: `${base}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-      ...posts.map((p) => ({
-        url: `${base}/blog/${p.slug}`,
-        lastModified: p.dateModified,
-        changeFrequency: 'monthly' as const,
-        priority: 0.6,
-      })),
-    ]
-  } catch {
-    // fall through with listing page only
-  }
-
-  return [...staticPages, ...productPages, ...blogPages]
+    try {
+        const posts = getPublishedPosts();
+        pages.push({ url: `${SITE.domain}/blog`, changeFrequency: 'weekly', priority: 0.7 });
+        for (const post of posts) pages.push({ url: `${SITE.domain}/blog/${post.slug}`, ...modified(post.dateModified), changeFrequency: 'monthly', priority: 0.6 });
+        for (const category of new Set(posts.map(post => post.category))) pages.push({ url: `${SITE.domain}/blog/category/${categoryToSlug(category)}`, changeFrequency: 'weekly', priority: 0.5 });
+    } catch (error) {
+        console.error('[sitemap] Unable to load published articles', error instanceof Error ? error.message : 'Unknown error');
+    }
+    return Array.from(new Map(pages.map(page => [page.url, page])).values());
 }

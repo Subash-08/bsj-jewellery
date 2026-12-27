@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SITE } from '@/lib/seo.config';
 import { Package, Search, ArrowRight } from 'lucide-react';
 
 export default function TrackOrderPage() {
@@ -49,7 +50,7 @@ export default function TrackOrderPage() {
                                 <Package size={20} className="text-rose-600 flex-shrink-0 mt-0.5" />
                                 <div>
                                     <p className="font-medium text-gray-900 mb-1">Need help?</p>
-                                    <p>Contact our support team at <a href="mailto:support@bsjjewellery.com" className="text-rose-600 hover:underline">support@bsjjewellery.com</a></p>
+                                    <p>Contact our support team at <a href={`mailto:${SITE.email}`} className="text-rose-600 hover:underline">{SITE.email}</a></p>
                                 </div>
                             </div>
                         </div>

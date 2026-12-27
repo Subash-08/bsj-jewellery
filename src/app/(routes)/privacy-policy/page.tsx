@@ -1,17 +1,10 @@
+import { generateSeo } from '@/lib/seo/metadata';
 import type { Metadata } from 'next';
 import { getPolicy } from '@/lib/shopify/policies';
 import PolicyLayout from '@/components/policies/PolicyLayout';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const policy = await getPolicy('privacyPolicy');
-
-  return {
-    title: policy?.title
-      ? `${policy.title} | Bakya by Bagyalakshmi Jewellers`
-      : 'Privacy Policy | Bakya by Bagyalakshmi Jewellers',
-    description:
-      'Read our privacy policy to understand how Bakya by Bagyalakshmi Jewellers collects, uses, and protects your personal information.',
-  };
+  return generateSeo({"title": "Privacy Policy", "description": "Learn how Bakya handles personal information, order details and website data. Read our privacy policy and find contact details for privacy questions.", "path": "/privacy-policy"});
 }
 
 export default async function PrivacyPolicyPage() {

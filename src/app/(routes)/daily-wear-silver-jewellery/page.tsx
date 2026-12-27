@@ -1,6 +1,7 @@
+import { generateSeo } from '@/lib/seo/metadata';
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { Playfair_Display, Montserrat } from 'next/font/google'
+import { playfair, montserrat } from '@/styles/fonts';
 import { SITE } from '@/lib/seo.config'
 import { faqSchema, collectionPageSchema, breadcrumbSchema } from '@/lib/schema'
 import { SchemaScript } from '@/components/seo/SchemaScript'
@@ -9,56 +10,24 @@ import { getCollectionProducts } from '@/lib/shopify/client'
 import { ProductCard } from '@/components/product/ProductCard'
 import { ProductGridMixedLayout } from '@/components/collection-showcase/ProductGridMixedLayout'
 
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '600', '700'] })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'] })
 
 const PAGE_URL = `${SITE.domain}/daily-wear-silver-jewellery`
 
-export const metadata: Metadata = {
-  title: 'Daily Wear Silver Jewellery | Lightweight 92.5 Silver | Bakya',
-  description:
-    'Shop lightweight daily wear silver jewellery for women — 92.5 BIS hallmarked anklets, rings, chains & bracelets. Comfortable for all-day wear. Handcrafted in Tirunelveli. Ships Tamil Nadu.',
-  alternates: { canonical: PAGE_URL },
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: 'Daily Wear Silver Jewellery | Lightweight 92.5 Silver | Bakya',
-    description:
-      'Lightweight 92.5 BIS hallmarked silver jewellery for daily wear — anklets, rings, chains & bracelets. Handcrafted in Tirunelveli since 1997.',
-    url: PAGE_URL,
-  },
-}
-
-const QUICK_ANSWER =
-  "The best daily wear silver jewellery from Bakya: lightweight fashion kolusu (anklets), plain silver rings (1.5–2.5g), snake design chains (18\"), and box chain bracelets — all in 92.5 BIS hallmarked silver, designed for all-day comfort. Priced ₹800–₹4,500."
-
-const INTRO =
-  "Daily wear silver jewellery must do two things exceptionally well: look beautiful and feel effortless through a full day of activity. At Bakya, our daily wear collection is built around lightweight designs in 92.5 BIS hallmarked sterling silver — pieces that you wear in the morning and forget you're wearing by noon. Our most popular daily wear pieces include fashion kolusu (light silver anklets at 8–12 grams per pair), minimalist silver rings (1.5–2.5 grams), the snake design silver chain (flat and flexible at 16–18 inches), and the box chain bracelet for all-day wrist wear. Every piece is BIS hallmarked with HUID verification, crafted at our Tirunelveli workshop by artisans who have spent decades perfecting silver jewellery for everyday Tamil women."
+export const metadata: Metadata = generateSeo({"title": "Daily Wear Silver Jewellery | Rings, Chains & Kolusu", "description": "Browse silver jewellery for everyday styling at Bakya. Compare ring, chain and kolusu designs, sizes, listed purity and weight before choosing.", "path": "/daily-wear-silver-jewellery"})
 
 const FAQS = [
   {
-    q: 'What silver jewellery is best for daily wear?',
-    a: 'For daily wear, choose lightweight pieces: fashion kolusu (8–14g), plain or simple stone rings (1.5–3g), snake design chains (18"), and slim bracelets (5–7g). These weigh less and are less likely to catch on clothing or cause discomfort.',
+    "q": "How do I choose silver jewellery for daily wear?",
+    "a": "Consider the fit, weight, fastening and your daily activities. Compare the listed dimensions and care instructions before choosing a piece."
   },
   {
-    q: 'Can I wear 92.5 silver jewellery every day?',
-    a: 'Yes. 92.5 BIS hallmarked sterling silver is designed for regular wear. It may develop a subtle patina over time due to skin contact and air — this is natural and easily restored with a soft silver polishing cloth.',
+    "q": "Can silver jewellery tarnish?",
+    "a": "Silver can tarnish through contact with air, moisture and other substances. Store it dry and follow the care instructions for the specific finish and stones."
   },
   {
-    q: 'How do I care for silver jewellery I wear daily?',
-    a: 'Wipe with a dry cloth after each wear to remove moisture and skin oils. Store in a dry pouch at night. Avoid contact with perfume, lotions, and household chemicals. For tarnish, use a soft silver polishing cloth or a mild baking soda solution.',
-  },
-  {
-    q: 'Does daily wear silver jewellery tarnish quickly?',
-    a: 'Genuine 92.5 silver tarnishes slowly — much slower than silver-plated items. Daily wear accelerates the patina slightly due to skin contact, but a polish every few weeks keeps it bright. This is a hallmark of real silver, not a defect.',
-  },
-  {
-    q: 'What is the lightest silver kolusu for daily wear?',
-    a: 'Our fashion kolusu designs weigh 8–14 grams per pair — made for all-day wear without discomfort. These differ from our heavier bridal kolusu (31–37g). Confirm the weight in each product listing before ordering.',
-  },
-  {
-    q: 'Are daily wear silver rings available in adjustable sizes?',
-    a: 'Our rings are available in fixed Indian sizes (6–22). Plain bands and thin rings in this range are the most comfortable for daily wear. Contact us on WhatsApp for size guidance before placing your order.',
-  },
+    "q": "How do I find the right size?",
+    "a": "Use our size guide, check the product dimensions and contact Bakya if you need help before ordering."
+  }
 ]
 
 export default async function DailyWearSilverJewelleryPage() {
@@ -79,9 +48,8 @@ export default async function DailyWearSilverJewelleryPage() {
       <SchemaScript
         schema={[
           collectionPageSchema({
-            name: 'Daily Wear Silver Jewellery for Women — Lightweight 92.5 Silver | Bakya',
-            description:
-              'Lightweight 92.5 BIS hallmarked silver jewellery for daily wear — anklets, rings, chains & bracelets.',
+            name: "Daily Wear Silver Jewellery | Rings, Chains & Kolusu",
+            description: "Browse silver jewellery for everyday styling at Bakya. Compare ring, chain and kolusu designs, sizes, listed purity and weight before choosing.",
             url: PAGE_URL,
             products: [],
           }),
@@ -105,7 +73,7 @@ export default async function DailyWearSilverJewelleryPage() {
             </p>
           </nav>
           <h1 className={`${playfair.className} text-white text-2xl md:text-[38px] font-bold max-w-3xl mx-auto leading-tight`}>
-            Daily Wear Silver Jewellery for Women — Lightweight 92.5 Silver
+            Daily Wear Silver Jewellery
           </h1>
           <p className={`${montserrat.className} text-[#EAE2F0]/70 text-[13px] mt-3 max-w-xl mx-auto`}>
             Kolusu • Rings • Chains • Bracelets — Crafted for all-day comfort
@@ -120,7 +88,7 @@ export default async function DailyWearSilverJewelleryPage() {
               Everyday Silver Elegance
             </h2>
             <p className={`${montserrat.className} text-stone-600 text-[13px] md:text-[14px] leading-relaxed max-w-2xl mx-auto`}>
-              Designed for all-day comfort. Lightweight kolusu, rings, chains & bracelets in 92.5 BIS hallmarked silver.
+              Compare kolusu, rings and chains for everyday styling. Check the listed size and weight to find a comfortable fit.
             </p>
           </div>
 

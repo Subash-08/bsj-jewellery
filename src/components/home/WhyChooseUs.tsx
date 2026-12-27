@@ -5,13 +5,13 @@ import { Section } from '@/components/layout/Section';
 const FEATURES = [
   {
     icon: ShieldCheck,
-    title: 'Hallmark Certified',
-    description: '100% authentic and certified jewellery.'
+    title: 'Product Details',
+    description: 'Check listed material, purity, size and weight.'
   },
   {
     icon: Truck,
-    title: 'Free Shipping',
-    description: 'Free shipping on all orders above ₹999.'
+    title: 'Delivery Options',
+    description: 'Available charges and estimates are shown at checkout.'
   },
   {
     icon: CreditCard,
@@ -20,8 +20,8 @@ const FEATURES = [
   },
   {
     icon: RotateCcw,
-    title: 'Easy Returns',
-    description: 'Hassle-free 15-day return policy.'
+    title: 'Returns & Support',
+    description: 'Review the Return and Refund Policy before ordering.'
   }
 ];
 

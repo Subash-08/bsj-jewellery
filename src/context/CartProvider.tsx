@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { trackAddToCart } from '@/lib/analytics';
 import { toast } from 'sonner';
 import type { Cart } from '@/types/shopify/cart';
 
@@ -76,7 +77,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 }),
             });
             const updatedCart = await res.json();
+            if (!res.ok) throw new Error(updatedCart.error || 'Unable to add item');
             setCart(updatedCart);
+            try {
+                const line = (updatedCart as Cart).lines?.edges.find(({ node }) => node.merchandise.id === variantId)?.node;
+                if (line && line.quantity > 0) trackAddToCart({ name: line.merchandise.product.title,
+                    sku: variantId, quantity, currency: line.cost.totalAmount.currencyCode,
+                    price: String(Number(line.cost.totalAmount.amount) / line.quantity) });
+            } catch { /* Optional analytics must not turn a successful cart update into an error. */ }
             toast.success("Added to cart", { id: "add-cart" });
         } catch (e) {
             console.error('Failed to add item', e);

@@ -1,6 +1,7 @@
+import { generateSeo } from '@/lib/seo/metadata';
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { Playfair_Display, Montserrat } from 'next/font/google'
+import { playfair, montserrat } from '@/styles/fonts';
 import { SITE } from '@/lib/seo.config'
 import { faqSchema, collectionPageSchema, breadcrumbSchema } from '@/lib/schema'
 import { SchemaScript } from '@/components/seo/SchemaScript'
@@ -10,56 +11,24 @@ import { ProductCard } from '@/components/product/ProductCard'
 import { ProductGridMixedLayout } from '@/components/collection-showcase/ProductGridMixedLayout'
 import type { EditorialBlock } from '@/components/collection-showcase/ProductGridMixedLayout'
 
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '600', '700'] })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'] })
 
 const PAGE_URL = `${SITE.domain}/temple-silver-jewellery`
 
-export const metadata: Metadata = {
-  title: 'Temple Silver Jewellery Online | Ganesha Trishul Pendants | Bakya',
-  description:
-    'Buy devotional temple silver jewellery online — Vinayagar (Ganesha), Trishul, Cross & Islamic pendants in 92.5 gold-plated BIS hallmarked silver. Handcrafted in Tirunelveli. Ships Tamil Nadu.',
-  alternates: { canonical: PAGE_URL },
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: 'Temple Silver Jewellery Online | Ganesha Trishul Pendants | Bakya',
-    description:
-      'Devotional Vinayagar, Trishul, Cross & Islamic pendants in 92.5 gold-plated BIS hallmarked silver. Handcrafted in Tirunelveli since 1997.',
-    url: PAGE_URL,
-  },
-}
-
-const QUICK_ANSWER =
-  "Bakya's temple silver jewellery includes Vinayagar (Ganesha), Trishul, Shiva Linga, Om, Cross, and Islamic crescent pendants — all in 92.5 gold-plated BIS hallmarked sterling silver. Priced ₹800–₹1,500, handcrafted in Tirunelveli. Ideal for naming ceremonies, thread ceremonies, Eid, and house-warming gifts."
-
-const INTRO =
-  "Temple jewellery in India has always carried meaning beyond adornment — it is a daily reminder of faith, protection, and devotion. At Bakya, our temple silver jewellery collection honours this tradition with pendants crafted in 92.5 BIS hallmarked sterling silver and finished with warm gold micron plating. We offer devotional designs for Hindu, Christian, and Islamic worship: the Vinayagar dollar pendant (our bestselling religious piece), the Trishul dollar pendant, the Shiva Linga design, Om symbol, ornate Cross pendant, round Muslim dollar pendant, and square Muslim dollar pendant. Each piece is handcrafted in Tirunelveli, lightweight (under 5 grams), and paired with our snake design silver chain for a complete devotional set."
+export const metadata: Metadata = generateSeo({"title": "Temple Silver Jewellery | Devotional Pendants", "description": "Explore devotional silver pendants at Bakya, Tirunelveli. Browse designs and check each pendant’s material, finish, dimensions and chain options.", "path": "/temple-silver-jewellery"})
 
 const FAQS = [
   {
-    q: 'What temple silver jewellery does Bakya offer?',
-    a: 'Our temple silver jewellery collection includes: Vinayagar (Ganesha) dollar pendant, Trishul dollar pendant, Shiva Linga pendant, Om symbol pendant, Cross pendant, round Muslim dollar pendant, and square Muslim dollar pendant. All are in 92.5 gold-plated BIS hallmarked sterling silver.',
+    "q": "How do I choose a devotional pendant?",
+    "a": "Choose a design meaningful to the wearer, then check the size, weight, material and finish on its product page."
   },
   {
-    q: 'Is temple silver jewellery good as a gift?',
-    a: 'Yes — temple silver jewellery is among the most meaningful gifts for naming ceremonies, thread ceremonies, first communion, Eid celebrations, and house-warming poojas. Our pendants come in premium gift packaging with a silver care card.',
+    "q": "Does a pendant include a chain?",
+    "a": "Check the product description for what is included. Ask Bakya before ordering if you need a compatible chain."
   },
   {
-    q: 'What purity silver is used in devotional pendants?',
-    a: 'All Bakya temple pendants are made in 92.5 BIS hallmarked sterling silver with gold micron plating. The HUID on each piece can be verified on the BIS CARE app for certified silver purity.',
-  },
-  {
-    q: 'Do the temple pendants come with a chain?',
-    a: 'Pendants are sold separately from chains. We recommend pairing with our snake design silver chain (16 or 18 inch) — available in our silver chains collection.',
-  },
-  {
-    q: 'How long does the gold plating last on temple pendants?',
-    a: 'With proper care — avoiding water, perfume, and chemicals — our gold micron plating typically lasts 1–2 years. Store in a dry pouch when not wearing.',
-  },
-  {
-    q: 'Do you offer Ganesha pendants in silver?',
-    a: 'Yes. Our Vinayagar (Ganesha) dollar pendant is our bestselling temple piece — crafted in 92.5 gold-plated BIS silver, weighing approximately 3–4 grams. It is a popular choice for naming ceremony gifts and Vinayagar Chaturthi.',
-  },
+    "q": "How should I care for a plated pendant?",
+    "a": "Keep plated jewellery away from perfume, moisture and abrasive cleaners. Follow the care instructions supplied for the product."
+  }
 ]
 
 export default async function TempleSilverJewelleryPage() {
@@ -72,9 +41,8 @@ export default async function TempleSilverJewelleryPage() {
       <SchemaScript
         schema={[
           collectionPageSchema({
-            name: 'Temple Silver Jewellery Online — Devotional Pendants & Chains | Bakya',
-            description:
-              'Devotional Vinayagar, Trishul, Cross & Islamic pendants in 92.5 gold-plated BIS hallmarked silver.',
+            name: "Temple Silver Jewellery | Devotional Pendants",
+            description: "Explore devotional silver pendants at Bakya, Tirunelveli. Browse designs and check each pendant’s material, finish, dimensions and chain options.",
             url: PAGE_URL,
             products: [],
           }),
@@ -113,7 +81,7 @@ export default async function TempleSilverJewelleryPage() {
               Devotional Silver Pendants
             </h2>
             <p className={`${montserrat.className} text-stone-600 text-[13px] md:text-[14px] leading-relaxed max-w-2xl mx-auto`}>
-              Honouring tradition with pendants crafted in 92.5 BIS hallmarked sterling silver and finished with warm gold micron plating.
+              Explore meaningful devotional designs. Check each product page for the listed material, finish, size and weight.
             </p>
           </div>
 
@@ -138,7 +106,7 @@ export default async function TempleSilverJewelleryPage() {
                     type: "collection-story",
                     content: {
                       title: "Handcrafted Devotion",
-                      description: "Each piece is handcrafted in Tirunelveli, lightweight, and perfect for daily wear or special ceremonies.",
+                      description: "Compare devotional designs and check each piece’s dimensions and finish before choosing.",
                     }
                   }
                 ]}

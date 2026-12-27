@@ -34,7 +34,7 @@ export function getCategorySlug(shopifyHandle: string): string {
     
     // Check if we have a direct mapping
     if (PLURAL_MAP[normalized]) {
-        return PLURAL_MAP[normalized];
+        return PLURAL_MAP[normalized]!;
     }
     
     // If it's already a plural in our map, return it
@@ -104,4 +104,17 @@ export function getSearchUrl(query: string, collectionHandle?: string): string {
         url += `&collection=${encodeURIComponent(collectionHandle)}`;
     }
     return url;
+}
+
+/** Stable across collection ordering, sitemap generation and alternate product routes. */
+export function getPrimaryCollectionHandle(product: {
+    productType?: string;
+    collections?: { edges: Array<{ node: { handle: string } }> };
+}): string {
+    const handles = product.collections?.edges.map(({ node }) => node.handle).filter(Boolean) ?? [];
+    const type = product.productType?.toLowerCase().replace(/^silver\s+/, '').trim();
+    const match = type && handles.find(handle => getCategorySlug(handle) === getCategorySlug(type));
+    if (match) return match;
+    const categories = handles.filter(handle => Boolean(PLURAL_MAP[handle] || SINGULAR_MAP[handle])).sort();
+    return categories[0] || handles.filter(handle => handle !== 'all').sort()[0] || 'all';
 }

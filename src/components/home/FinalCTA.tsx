@@ -4,7 +4,7 @@ import { Section } from '@/components/layout/Section';
 
 export default function FinalCTA() {
   return (
-    <Section className="bg-white relative overflow-hidden">
+    <Section compact className="bg-white relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-amber-600/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
@@ -15,7 +15,7 @@ export default function FinalCTA() {
           </h2>
           <span className="text-[#230532] text-[23px] leading-none">✦</span>
         </div>
-        <p className="text-stone-600 font-sans text-lg md:text-xl mb-12 max-w-2xl mx-auto tracking-wide">
+        <p className="text-stone-600 font-sans text-lg md:text-xl mb-6 md:mb-8 max-w-2xl mx-auto tracking-wide">
           Explore our complete collection and find the perfect piece that speaks to your unique style.
         </p>
         <Link

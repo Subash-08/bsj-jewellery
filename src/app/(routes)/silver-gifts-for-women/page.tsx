@@ -1,6 +1,7 @@
+import { generateSeo } from '@/lib/seo/metadata';
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { Playfair_Display, Montserrat } from 'next/font/google'
+import { playfair, montserrat } from '@/styles/fonts';
 import { SITE } from '@/lib/seo.config'
 import { faqSchema, collectionPageSchema, breadcrumbSchema } from '@/lib/schema'
 import { SchemaScript } from '@/components/seo/SchemaScript'
@@ -9,56 +10,24 @@ import { getCollectionProducts } from '@/lib/shopify/client'
 import { ProductCard } from '@/components/product/ProductCard'
 import { ProductGridMixedLayout } from '@/components/collection-showcase/ProductGridMixedLayout'
 
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '600', '700'] })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'] })
 
 const PAGE_URL = `${SITE.domain}/silver-gifts-for-women`
 
-export const metadata: Metadata = {
-  title: 'Silver Jewellery Gifts for Women | 92.5 BIS Hallmarked | Bakya',
-  description:
-    'Buy silver jewellery gifts for women — BIS hallmarked 92.5 silver bracelets, pendants & rings in gift-ready packaging. Perfect for birthdays, anniversaries & Tamil festivals. Bakya, Tirunelveli.',
-  alternates: { canonical: PAGE_URL },
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: 'Silver Jewellery Gifts for Women | 92.5 BIS Hallmarked | Bakya',
-    description:
-      'BIS hallmarked 92.5 silver bracelets, pendants & rings in gift-ready packaging. Birthdays, anniversaries, Pongal, Diwali. Ships Tamil Nadu.',
-    url: PAGE_URL,
-  },
-}
-
-const QUICK_ANSWER =
-  "The best silver jewellery gifts for women from Bakya: heart stone bracelet (bestseller), heart silver rings, religious pendants, and silver chains — all in 92.5 BIS hallmarked silver, gift-packaged, priced ₹800–₹4,500. Ships across Tamil Nadu in 3–5 business days."
-
-const INTRO =
-  "A silver jewellery gift carries meaning that most gifts cannot match — it is wearable, cherished, and holds its intrinsic value. At Bakya, our silver jewellery gifts for women are crafted in 92.5 BIS hallmarked sterling silver at our Tirunelveli workshop, where artisans have been perfecting silver craft since 1997. Our most gifted pieces include the heart stone bracelet (our bestselling gift item), heart silver rings in multiple designs, religious pendants for naming ceremonies and house warmings, and classic silver chains. Every gift order is packed in a Bakya premium jewellery box with a silver care card — no additional gift wrapping needed. We ship across Tamil Nadu and pan-India, with orders dispatched in 1–2 business days."
+export const metadata: Metadata = generateSeo({"title": "Silver Jewellery Gifts for Women | Rings & Bracelets", "description": "Find silver jewellery gifts for birthdays, anniversaries and special moments. Explore Bakya rings and bracelets, and confirm size and packaging before ordering.", "path": "/silver-gifts-for-women"})
 
 const FAQS = [
   {
-    q: 'What is the best silver jewellery gift for a woman?',
-    a: 'The heart stone bracelet is our most gifted piece — beautiful, lightweight (7.71g), and universally appreciated. For more personal gifts, heart silver rings or religious pendants are equally popular choices.',
+    "q": "What should I check when buying silver jewellery as a gift?",
+    "a": "Consider the recipient’s style, size and preferred finish. Check the product details and contact Bakya for help choosing."
   },
   {
-    q: 'What occasions are silver jewellery gifts suitable for?',
-    a: "Silver jewellery from Bakya is gifted for birthdays, anniversaries, Valentine's Day, Mother's Day, baby shower, naming ceremonies, thread ceremonies, first salary celebrations, and Tamil festivals like Pongal and Diwali.",
+    "q": "Is gift packaging included?",
+    "a": "Contact Bakya before ordering to confirm packaging and any special requests for your chosen item."
   },
   {
-    q: 'Does the gift come in packaging?',
-    a: 'Yes. All Bakya jewellery comes in a premium jewellery box with a silver care card — suitable for gifting without any additional wrapping. We are adding personalised gift message cards soon.',
-  },
-  {
-    q: 'What is the price range for silver gifts for women?',
-    a: 'Silver jewellery gifts from Bakya are priced ₹800–₹4,500. Pendants start from ₹800, rings from ₹1,000, chains from ₹1,200, and bracelets from ₹2,000 — all in 92.5 BIS hallmarked sterling silver.',
-  },
-  {
-    q: 'Is 92.5 BIS hallmarked silver a good gift?',
-    a: 'Yes — BIS hallmarked silver jewellery is a certified gift. The HUID on each piece can be verified on the BIS CARE app, giving the recipient confidence in the quality. It holds intrinsic silver value and can be worn for years.',
-  },
-  {
-    q: 'Do you ship silver gift jewellery pan-India?',
-    a: 'Yes. We ship silver jewellery gifts across Tamil Nadu (3–5 business days) and pan-India. Orders are dispatched within 1–2 business days in secure packaging.',
-  },
+    "q": "Can I return a jewellery gift?",
+    "a": "Return eligibility depends on the terms in our Return and Refund Policy. Review the policy before placing an order."
+  }
 ]
 
 export default async function SilverGiftsForWomenPage() {
@@ -77,9 +46,8 @@ export default async function SilverGiftsForWomenPage() {
       <SchemaScript
         schema={[
           collectionPageSchema({
-            name: 'Silver Jewellery Gifts for Women — BIS Hallmarked | Bakya',
-            description:
-              'BIS hallmarked 92.5 silver bracelets, pendants & rings in gift-ready packaging.',
+            name: "Silver Jewellery Gifts for Women | Rings & Bracelets",
+            description: "Find silver jewellery gifts for birthdays, anniversaries and special moments. Explore Bakya rings and bracelets, and confirm size and packaging before ordering.",
             url: PAGE_URL,
             products: [],
           }),
@@ -103,10 +71,10 @@ export default async function SilverGiftsForWomenPage() {
             </p>
           </nav>
           <h1 className={`${playfair.className} text-white text-2xl md:text-[38px] font-bold max-w-3xl mx-auto leading-tight`}>
-            Silver Jewellery Gifts for Women — BIS Hallmarked
+            Silver Jewellery Gifts for Women
           </h1>
           <p className={`${montserrat.className} text-[#EAE2F0]/70 text-[13px] mt-3 max-w-xl mx-auto`}>
-            Bracelets • Rings • Pendants • Chains — Gift-ready packaging, ships Tamil Nadu
+            Silver gifts for birthdays, anniversaries and meaningful moments
           </p>
         </div>
 
@@ -118,7 +86,7 @@ export default async function SilverGiftsForWomenPage() {
               Curated Silver Gifts
             </h2>
             <p className={`${montserrat.className} text-stone-600 text-[13px] md:text-[14px] leading-relaxed max-w-2xl mx-auto`}>
-              Bracelets, rings &amp; pendants in 92.5 BIS hallmarked silver — gift-ready packaging included.
+              Explore silver designs for someone special. Confirm the size, finish and packaging before ordering.
             </p>
           </div>
 
@@ -134,7 +102,7 @@ export default async function SilverGiftsForWomenPage() {
                     type: "image-collage",
                     content: {
                       title: "Gift-Ready",
-                      description: "Premium packaging with every order. No extra wrapping needed.",
+                      description: "Contact our team to confirm gift packaging for your chosen piece.",
                       imageUrl: products[1]?.images?.[0]?.url || products[0]?.images?.[0]?.url || 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=800',
                       imageUrl2: products[2]?.images?.[0]?.url || products[0]?.images?.[1]?.url || 'https://images.unsplash.com/photo-1602752250013-1a067ed776c8?auto=format&fit=crop&q=80&w=800'
                     }

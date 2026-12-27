@@ -1,5 +1,6 @@
 "use client";
 
+import { trackBeginCheckout } from '@/lib/analytics';
 import { useState } from 'react';
 import { useCart } from '@/context/CartProvider';
 import { cn } from '@/lib/utils';
@@ -33,6 +34,10 @@ export function CheckoutButton({ className }: CheckoutButtonProps) {
                 throw new Error(data.error || 'Unable to prepare checkout.');
             }
 
+            try { trackBeginCheckout(cart.lines.edges.map(({ node }) => ({ item_id: node.merchandise.id,
+                item_name: node.merchandise.product.title, quantity: node.quantity,
+                price: node.quantity > 0 ? Number(node.cost.totalAmount.amount) / node.quantity : 0,
+            })), cart.cost.totalAmount.currencyCode); } catch { /* Tracking must not block checkout. */ }
             window.location.assign(data.checkoutUrl);
         } catch (error) {
             console.error('Checkout preparation failed:', error);

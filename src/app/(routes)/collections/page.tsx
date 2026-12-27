@@ -1,11 +1,9 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Playfair_Display, Montserrat } from 'next/font/google';
+import { playfair, montserrat } from '@/styles/fonts';
 import { SITE } from '@/lib/seo.config';
 
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['400', '500', '600'] });
 
 const SILVER_CATEGORIES = [
   // TODO: Replace with actual Shopify CDN product images before launch

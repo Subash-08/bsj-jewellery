@@ -28,6 +28,7 @@ export function Analytics() {
                 currency: 'INR',
                 country: 'IN',
               });
+              window.dispatchEvent(new Event('bakya:analytics-ready'));
             `}
           </Script>
         </>
@@ -46,6 +47,7 @@ export function Analytics() {
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq('init', '${META_PIXEL_ID}');
               fbq('track', 'PageView');
+              window.dispatchEvent(new Event('bakya:analytics-ready'));
           `}
         </Script>
       )}

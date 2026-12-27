@@ -3,23 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Playfair_Display, Montserrat } from "next/font/google";
+import { playfair, montserrat } from '@/styles/fonts';
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { ShieldCheck, Tag, Gem, RefreshCw, MessageCircle, Sparkles, MapPin, Phone } from "lucide-react";
 
 // Fonts
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
-});
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-montserrat",
-});
 
 // CSS Variables & Global Settings
 const styleVars = {

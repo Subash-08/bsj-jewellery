@@ -1,3 +1,6 @@
+import { generateSeo } from '@/lib/seo/metadata';
+import { notFound } from 'next/navigation';
+import { SchemaScript } from '@/components/seo/SchemaScript';
 import type { Metadata } from 'next'
 import { SITE, BLOG_CONFIG } from '@/lib/seo.config'
 import { getPaginatedPosts, getPublishedPosts } from '@/lib/blog'
@@ -7,35 +10,12 @@ import BlogPagination from '@/components/blog/BlogPagination'
 import BlogCategoryFilter from '@/components/blog/BlogCategoryFilter'
 import BlogSidebar from '@/components/blog/BlogSidebar'
 
-export const metadata: Metadata = {
-  title: BLOG_CONFIG.title,
-  description: BLOG_CONFIG.description,
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-snippet': -1,
-      'max-image-preview': 'large',
-    },
-  },
-  alternates: { canonical: `${SITE.domain}/blog` },
-  openGraph: {
-    title: BLOG_CONFIG.title,
-    description: BLOG_CONFIG.description,
-    url: `${SITE.domain}/blog`,
-    siteName: SITE.name,
-    type: 'website',
-    images: [{ url: `${SITE.domain}/og-blog.jpg`, width: 1200, height: 630, alt: 'Bakya Journal' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: BLOG_CONFIG.title,
-    description: BLOG_CONFIG.description,
-    site: '@bakya_jewels',
-    images: [`${SITE.domain}/og-blog.jpg`],
-  },
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { page: raw } = await searchParams;
+  const page = raw === undefined ? 1 : Number(raw);
+  const { meta } = getPaginatedPosts(1);
+  if (!Number.isSafeInteger(page) || page < 1 || page > meta.totalPages) return { robots: { index: false } };
+  return generateSeo({ title: page > 1 ? `Silver Jewellery Guides — Page ${page}` : 'Silver Jewellery Guides & Care | Bakya Journal', description: BLOG_CONFIG.description, path: page > 1 ? `/blog?page=${page}` : '/blog', image: '/og-blog.jpg' });
 }
 
 export const revalidate = 3600
@@ -46,31 +26,18 @@ interface Props {
 
 export default async function BlogListPage({ searchParams }: Props) {
   const { page: pageParam } = await searchParams
-  const page = Math.max(1, parseInt(pageParam ?? '1', 10))
+  const page = pageParam === undefined ? 1 : Number(pageParam)
+  if (!Number.isSafeInteger(page) || page < 1) notFound()
   const { posts, meta } = getPaginatedPosts(page)
+  if (page > meta.totalPages) notFound()
   const recentPosts = getPublishedPosts().slice(0, 5)
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogListSchema()) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(webPageSchema({
-            type: 'WebPage',
-            name: BLOG_CONFIG.title,
-            description: BLOG_CONFIG.description,
-            url: `${SITE.domain}/blog`,
-            breadcrumbs: [
-              { name: 'Home', url: SITE.domain },
-              { name: 'Blog', url: `${SITE.domain}/blog` },
-            ],
-          }))
-        }}
-      />
+      <SchemaScript schema={[blogListSchema(), webPageSchema({
+        name: BLOG_CONFIG.title, description: BLOG_CONFIG.description,
+        url: `${SITE.domain}/blog${page > 1 ? `?page=${page}` : ''}`,
+      })]} />
       <main className="bg-white min-h-screen pt-8 pb-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-[1400px]">
 

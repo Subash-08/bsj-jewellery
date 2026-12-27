@@ -1,3 +1,5 @@
+import { HOME_FAQS } from '@/lib/seo/faqs';
+import { generateSeo } from '@/lib/seo/metadata';
 import { getProducts, getCollections, getCollectionProducts } from '@/lib/shopify/client';
 import { filterDisplayCollections } from '@/lib/shopify/collections.config';
 import { Suspense } from 'react';
@@ -38,12 +40,12 @@ const CELEBRATION_IMAGE =
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: 'Bakya by Bagyalakshmi Jewellers | Handcrafted Silver Jewellery Since 1997',
-  description:
-    'Bakya by Bagyalakshmi Jewellers offers handcrafted silver jewellery from Tirunelveli since 1997. Shop silver kolusu, rings, chains, bracelets and pendants online.',
-  alternates: { canonical: 'https://www.bakya.in' },
-};
+export const metadata: Metadata = generateSeo({
+  "title": "Silver Jewellery Online from Tirunelveli | Bakya",
+  "description": "Shop silver kolusu, rings, chains, bracelets and pendants at Bakya by Bagyalakshmi Jewellers, Tirunelveli. Explore designs, sizes and current prices online.",
+  "path": "/",
+  "image": "/og-default.jpg"
+});
 
 export default async function HomePage() {
   let products: any[] = [];
@@ -117,24 +119,7 @@ export default async function HomePage() {
     breadcrumbs: [{ name: 'Home', url: SITE.domain }],
   })
 
-  const homeFaqSchema = faqSchema([
-    {
-      q: 'Where can I find purity and product details?',
-      a: 'Each product page shows the available product details, such as purity, weight, size and care information. Contact Bakya before purchase if you need help with a specific item.',
-    },
-    {
-      q: 'Does Bakya ship silver jewellery outside Tirunelveli?',
-      a: 'Available shipping options, charges and delivery estimates are shown at checkout. Please review the Shipping Policy for the current terms.',
-    },
-    {
-      q: 'What is the return policy for silver jewellery at Bakya?',
-      a: 'Return eligibility and the process are described in the Return and Refund Policy. Please review that policy before placing an order.',
-    },
-    {
-      q: 'How do I care for my silver jewellery?',
-      a: 'Store your silver jewellery in a dry pouch away from moisture and perfumes. Clean with a soft silver polishing cloth to restore shine. Avoid exposing to household chemicals or soaking in water.',
-    },
-  ])
+  const homeFaqSchema = faqSchema(HOME_FAQS.map(({ question, answer }) => ({ q: question, a: answer })))
 
   return (
     <>
@@ -178,7 +163,7 @@ export default async function HomePage() {
         <PromoBanner />
         {/* <StyleGridServer /> */}
         <FinalCTA />
-        <section className="relative overflow-hidden py-16 md:py-24 px-4">
+        <section className="relative overflow-hidden py-8 md:py-12 px-4">
           {/* Soft Background Accent */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5] via-white to-[#FAF8F5]" />
 
@@ -252,7 +237,7 @@ export default async function HomePage() {
         </Suspense>
 
         <Suspense fallback={<SectionSkeleton />}>
-          <Testimonials />
+          {/* Customer testimonials will appear once verified reviews are available. */}
         </Suspense>
 
 

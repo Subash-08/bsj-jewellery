@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useRef } from 'react';
+import { productFaqs as buildProductFaqs } from '@/lib/seo/product';
+
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -21,6 +23,7 @@ import ReviewSection from '@/components/reviews/ReviewSection';
 import type { Product, ProductVariant } from '@/types/shopify/product';
 import type { JudgeMeReview, ReviewSummaryData } from '@/types/review';
 import { getCollectionUrl, getProductUrl } from '@/lib/routes';
+import { trackViewItem } from '@/lib/analytics';
 import { SITE } from '@/lib/seo.config';
 import { QuickAnswer } from '@/components/seo/QuickAnswer';
 
@@ -51,6 +54,7 @@ interface ProductPageClientProps {
     relatedProducts: Product[];
     initialReviews: JudgeMeReview[];
     initialSummary: ReviewSummaryData;
+    faqs?: Array<{ q: string; a: string }>;
 }
 
 // ─── Description Parsing Fallback ────────────────────────────────────────
@@ -85,11 +89,27 @@ export default function ProductPageClient({
     relatedProducts,
     initialReviews,
     initialSummary,
+    faqs = buildProductFaqs(product),
 }: ProductPageClientProps) {
     const [selectedVariantId, setSelectedVariantId] = useState<string | undefined>(
         product.variants[0]?.id
     );
     const [quantity, setQuantity] = useState(1);
+    const viewedProduct = useRef<string | null>(null);
+    useEffect(() => {
+        const track = () => {
+            if ((!window.gtag && !window.fbq) || viewedProduct.current === product.id) return;
+            try {
+                trackViewItem({ name: product.title, sku: product.variants[0]?.sku || product.handle,
+                    price: product.priceRange.minVariantPrice.amount, currency: product.priceRange.minVariantPrice.currencyCode,
+                    category: product.productType });
+                viewedProduct.current = product.id;
+            } catch { /* Analytics must not interrupt product browsing. */ }
+        };
+        track();
+        window.addEventListener('bakya:analytics-ready', track);
+        return () => window.removeEventListener('bakya:analytics-ready', track);
+    }, [product.id, product.handle, product.title, product.productType, product.priceRange, product.variants]);
     const addToCartRef = useRef<HTMLDivElement>(null);
     const { toggleWishlist, isInWishlist } = useWishlist();
 
@@ -258,7 +278,7 @@ export default function ProductPageClient({
                             <div className="flex items-center gap-2">
                                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1 rounded-full">
                                     <span aria-hidden="true">❖</span>
-                                    Perfect for Gifting — comes in gift box
+                                    A Thoughtful Gift — confirm size before ordering
                                 </span>
                             </div>
                         )}
@@ -423,8 +443,8 @@ export default function ProductPageClient({
 
                             <AccordionSection title="Shipping & Returns">
                                 <div className="text-sm text-stone-600 leading-relaxed space-y-2">
-                                    <p>Free shipping on all orders above ₹999. Standard delivery takes 3–5 business days.</p>
-                                    <p>7-day return policy on unworn items in original packaging. Customised items are not eligible for return.</p>
+                                    <p>Shipping charges and available delivery estimates are shown at checkout. See our <Link href="/shipping-policy" className="underline">Shipping Policy</Link>.</p>
+                                    <p>Review eligibility and instructions in our <Link href="/return-refund-policy" className="underline">Return and Refund Policy</Link> before ordering.</p>
                                 </div>
                             </AccordionSection>
 
@@ -467,24 +487,7 @@ export default function ProductPageClient({
                         Frequently Asked Questions
                     </h2>
                     <div className="max-w-2xl space-y-3">
-                        {[
-                            {
-                                q: 'Is this made of real silver?',
-                                a: 'Yes. This is genuine 92.5 BIS hallmarked sterling silver with HUID certification — not silver-plated. You can verify purity by scanning the hallmark with the BIS CARE app.',
-                            },
-                            {
-                                q: 'Is this good for gifting?',
-                                a: 'Yes. All Bakya silver jewellery comes in a premium jewellery box with a silver care card — ready to gift without extra packaging.',
-                            },
-                            {
-                                q: 'What is the return policy?',
-                                a: 'We offer a 7-day return policy for damaged or wrong items received. Contact us within 7 days at bagyalakshmijewellers97@gmail.com.',
-                            },
-                            {
-                                q: 'How long does delivery take?',
-                                a: 'Delivery takes 3–5 business days across Tamil Nadu. Orders are dispatched within 1–2 business days from our Tirunelveli workshop.',
-                            },
-                        ].map((faq, i) => (
+                        {faqs.map((faq, i) => (
                             <details key={i} className="border border-stone-200 rounded-sm bg-white shadow-sm">
                                 <summary className="flex items-center justify-between w-full px-5 py-4 text-left cursor-pointer list-none">
                                     <span className="text-sm font-semibold text-stone-900">{faq.q}</span>
@@ -505,8 +508,8 @@ export default function ProductPageClient({
                         {[
                             {
                                 icon: Shield,
-                                title: 'BIS Hallmark Certified',
-                                subtitle: 'Every piece verified for purity',
+                                title: 'Product Information',
+                                subtitle: 'Check listed material and purity',
                             },
                             {
                                 icon: Award,
@@ -516,11 +519,11 @@ export default function ProductPageClient({
                             {
                                 icon: Truck,
                                 title: 'Ships Across Tamil Nadu',
-                                subtitle: 'Delivery in 3–5 business days',
+                                subtitle: 'Options and estimates at checkout',
                             },
                             {
                                 icon: RotateCcw,
-                                title: '7-Day Easy Returns',
+                                title: 'Return Information',
                                 subtitle: 'For damaged or wrong items',
                             },
                         ].map(({ icon: Icon, title, subtitle }) => (
@@ -591,7 +594,7 @@ export default function ProductPageClient({
                                         <div className="flex flex-col gap-[6px] pt-[16px]">
                                             <div className="flex flex-col">
                                                 <h3 className="text-[14px] text-[#1a1a1a] font-medium truncate font-sans leading-[22px]">{rp.title}</h3>
-                                                <p className="text-[12px] text-[#777777] font-medium font-sans leading-[22px]">92.5 Silver • BIS Hallmarked</p>
+                                                <p className="text-[12px] text-[#777777] font-medium font-sans leading-[22px]">View material and purity details</p>
                                             </div>
                                             <div className="flex flex-col">
                                                 <p className="text-[18px] font-bold text-[#230532] font-sans leading-[22px]">{format(rp.priceRange.minVariantPrice.amount)}</p>

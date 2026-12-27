@@ -48,6 +48,13 @@ const nextConfig = {
     },
     async redirects() {
         return [
+            { source: '/shop', destination: '/silver-jewellery', permanent: true },
+            { source: '/search/:query', destination: '/search?q=:query', permanent: true },
+            ...Object.entries({ anklet: 'anklets', ring: 'rings', chain: 'chains', bracelet: 'bracelets', pendant: 'pendants' }).flatMap(([singular, plural]) => [
+                { source: `/silver-jewellery/${singular}`, destination: `/silver-jewellery/${plural}`, permanent: true },
+                { source: `/silver-jewellery/${singular}/:product`, destination: `/silver-jewellery/${plural}/:product`, permanent: true },
+                { source: `/shop/${singular}`, destination: `/silver-jewellery/${plural}`, permanent: true },
+            ]),
             {
                 source: '/password',
                 destination: '/',

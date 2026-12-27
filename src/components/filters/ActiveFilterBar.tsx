@@ -1,4 +1,5 @@
 'use client';
+import { isTrackingParameter } from '@/lib/url-params';
 
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { X, SlidersHorizontal } from 'lucide-react';
@@ -11,7 +12,7 @@ export function ActiveFilterBar() {
     const activeFilters: { key: string; value: string; displayLabel: string }[] = [];
 
     searchParams.forEach((value, key) => {
-        if (key === 'sort' || key === 'q' || key === 'after' || key === 'page') return;
+        if (isTrackingParameter(key) || key === 'sort' || key === 'q' || key === 'after' || key === 'page') return;
 
         if (key === 'price') {
             const [minStr, maxStr] = value.split('-');

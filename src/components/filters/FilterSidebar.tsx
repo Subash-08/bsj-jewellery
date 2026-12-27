@@ -1,4 +1,5 @@
 'use client';
+import { isTrackingParameter } from '@/lib/url-params';
 
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { useCallback, useState, useEffect } from 'react';
@@ -85,7 +86,7 @@ export default function FilterSidebar({ filters, currentParams, collections = []
     }, [pathname, router, searchParams]);
 
     const activeFilterCount = Array.from(searchParams.keys()).filter(
-        k => k !== 'sort' && k !== 'q' && k !== 'after'
+        k => !isTrackingParameter(k) && k !== 'sort' && k !== 'q' && k !== 'after'
     ).length;
 
     return (

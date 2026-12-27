@@ -3,11 +3,9 @@
 import type { Product } from '@/types/shopify/product'
 import { ProductCard } from '@/components/product/ProductCard'
 import Image from 'next/image'
-import { Playfair_Display, Montserrat } from 'next/font/google'
+import { playfair, montserrat } from '@/styles/fonts';
 import { motion } from 'framer-motion'
 
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '600', '700'] })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'] })
 
 export type EditorialBlockType = "large-image" | "featured-product" | "quote-block" | "collection-story" | "image-collage"
 

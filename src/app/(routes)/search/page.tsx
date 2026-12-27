@@ -1,3 +1,4 @@
+import { isTrackingParameter } from '@/lib/url-params';
 import { getSearchResults } from '@/lib/shopify/client';
 import { generateSeo } from '@/lib/seo/metadata';
 import { searchResultsPageSchema } from '@/lib/schema';
@@ -10,6 +11,8 @@ import type { Metadata } from 'next';
 import type { PageInfo, ProductFilter } from '@/types/shopify/product';
 import { Suspense } from 'react';
 import Link from 'next/link';
+import { SITE } from '@/lib/seo.config';
+import { getProductUrl } from '@/lib/routes';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,14 +26,16 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
     if (rawQuery) {
         return generateSeo({
+            noindex: true, path: '/search',
             title: `Search: "${rawQuery}" | Bakya`,
             description: `Search results for "${rawQuery}" at Bakya. Browse our collection of fine jewellery.`,
         });
     }
 
     return generateSeo({
+            noindex: true, path: '/search',
         title: 'Search | Bakya',
-        description: 'Search our collection of gold and silver jewellery.',
+        description: 'Search Bakya silver rings, kolusu, chains, bracelets and pendants.',
     });
 }
 
@@ -120,6 +125,7 @@ export default async function SearchPage(props: Props) {
                 productFilters: productFilters.length > 0 ? productFilters : undefined,
                 sortKey,
                 reverse,
+                after: Array.isArray(searchParams.after) ? searchParams.after[0] : searchParams.after,
             });
             products = data.products;
             pageInfo = data.pageInfo;
@@ -250,7 +256,7 @@ export default async function SearchPage(props: Props) {
                                                 'itemListElement': products.map((product: any, index: number) => ({
                                                     '@type': 'ListItem',
                                                     position: index + 1,
-                                                    url: `https://www.bsjjewellers.com/products/${product.handle}`
+                                                    url: `${SITE.domain}${getProductUrl(product.handle)}`
                                                 }))
                                             })
                                         }}

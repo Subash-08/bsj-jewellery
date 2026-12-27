@@ -111,16 +111,6 @@ export function LoginForm() {
                 </button>
             </form>
 
-            {/* Divider */}
-            <div className="mt-6 text-center">
-                <p className="font-montserrat text-[13px] text-[#6b6b6b] mb-3">Or</p>
-                <p className="font-montserrat text-[13px] text-[#18181b]">
-                    <a href="#" className="text-[#230532] hover:underline font-medium">Continue with Google</a>
-                    {' | '}
-                    <a href="#" className="text-[#230532] hover:underline font-medium">Continue with Apple</a>
-                </p>
-            </div>
-
             {/* Register Link */}
             <div className="mt-8 text-center">
                 <p className="font-montserrat text-[13px] text-[#6b6b6b]">

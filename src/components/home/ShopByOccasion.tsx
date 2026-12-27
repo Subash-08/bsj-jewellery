@@ -1,15 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
-import { Playfair_Display, Montserrat } from 'next/font/google'
+import { playfair, montserrat } from '@/styles/fonts';
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-})
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-})
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 // To add/remove/edit occasion cards: only change this array.

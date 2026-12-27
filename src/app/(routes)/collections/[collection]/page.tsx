@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation';
+import { isTrackingParameter } from '@/lib/url-params';
 import { getCollection, getCollectionProducts } from '@/lib/shopify/client';
 import { generateSeo } from '@/lib/seo/metadata';
 import FilterSidebar from '@/components/filters/FilterSidebar';
@@ -6,6 +8,8 @@ import { ActiveFilterBar } from '@/components/filters/ActiveFilterBar';
 import { SortDropdown } from '@/components/filters/SortDropdown';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { SITE } from '@/lib/seo.config';
+import { getProductUrl } from '@/lib/routes';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +20,9 @@ type Props = {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
     const params = await props.params;
+    const search = await props.searchParams;
+    const after = Array.isArray(search.after) ? search.after[0] : search.after;
+    const hasFilters = Object.keys(search).some(key => key !== 'after' && !isTrackingParameter(key));
     try {
         const collection = await getCollection(params.collection);
         if (!collection) return {};
@@ -23,6 +30,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
             title: `${collection.seo.title || collection.title} | Bakya`,
             description: collection.seo.description || collection.description,
             image: collection.image?.url,
+            path: `/collections/${params.collection}${after && !hasFilters ? `?after=${encodeURIComponent(after)}` : ''}`,
+            noindex: hasFilters,
         });
     } catch (e) {
         return {};
@@ -34,7 +43,7 @@ function parseFilters(searchParams: { [key: string]: string | string[] | undefin
     const ignoreParams = ['sort', 'q', 'page', 'after'];
 
     for (const [key, value] of Object.entries(searchParams)) {
-        if (ignoreParams.includes(key) || !value) continue;
+        if (ignoreParams.includes(key) || isTrackingParameter(key) || !value) continue;
         if (key === 'price') {
             const priceStr = Array.isArray(value) ? value[0] : value;
             if (priceStr && priceStr.includes('-')) {
@@ -74,7 +83,10 @@ export default async function CollectionPage(props: Props) {
         filters: filters.length > 0 ? filters : undefined,
         sortKey,
         reverse,
+        after: Array.isArray(searchParams.after) ? searchParams.after[0] : searchParams.after,
     });
+
+    if (!collectionData) notFound();
 
     const hasFilters = collectionData?.filters && collectionData.filters.length > 0;
     const productCount = collectionData?.products.length || 0;
@@ -312,7 +324,7 @@ export default async function CollectionPage(props: Props) {
                                                     itemListElement: collectionData.products.map((product: any, index: number) => ({
                                                         '@type': 'ListItem',
                                                         position: index + 1,
-                                                        url: `https://www.bsjjewellers.com/products/${product.handle}`,
+                                                        url: `${SITE.domain}${getProductUrl(product.handle, params.collection)}`,
                                                     })),
                                                 }),
                                             }}

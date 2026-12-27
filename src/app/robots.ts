@@ -6,16 +6,13 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
-        disallow: ['/cart', '/checkout', '/account', '/admin', '/_next/', '/api/'],
+        allow: ['/', '/admin/login'],
+        disallow: ['/checkout', '/account', '/admin', '/api/'],
       },
       {
-        userAgent: 'GPTBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'ClaudeBot',
-        allow: '/',
+        userAgent: ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot'],
+        allow: ['/', '/admin/login'],
+        disallow: ['/checkout', '/account', '/admin', '/api/'],
       },
     ],
     sitemap: `${SITE.domain}/sitemap.xml`,

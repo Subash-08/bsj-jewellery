@@ -1,19 +1,15 @@
+import { generateSeo } from '@/lib/seo/metadata';
 import type { Metadata } from 'next'
 import { SITE } from '@/lib/seo.config'
 import { SchemaScript } from '@/components/seo/SchemaScript'
 import { faqSchema, breadcrumbSchema, webPageSchema } from '@/lib/schema'
 
-export const metadata: Metadata = {
-  title: 'Silver Jewellery Size Guide — Ring, Kolusu & Bracelet Sizes | Bakya',
-  description:
-    'Find your perfect fit with Bakya\'s silver jewellery size guide. Ring size chart (Indian sizes 6–22), kolusu ankle measurement, and bracelet wrist guide. Free WhatsApp sizing help.',
-  alternates: { canonical: `${SITE.domain}/size-guide` },
-  openGraph: {
-    title: 'Silver Jewellery Size Guide | Bakya',
-    description: 'Ring, kolusu & bracelet sizing guide from Bakya Tirunelveli.',
-    url: `${SITE.domain}/size-guide`,
-  },
-}
+export const metadata: Metadata = generateSeo({
+  "title": "Silver Jewellery Size Guide | Rings, Kolusu & Bracelets",
+  "description": "Learn how to measure for silver rings, kolusu and bracelets. Use Bakya’s size charts and contact our team to confirm the right fit before ordering.",
+  "path": "/size-guide",
+  "image": "/og-default.jpg"
+});
 
 const SIZE_FAQS = [
   {
