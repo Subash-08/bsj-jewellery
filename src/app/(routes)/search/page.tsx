@@ -33,7 +33,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     }
 
     return generateSeo({
-            noindex: true, path: '/search',
+        noindex: true, path: '/search',
         title: 'Search | Bakya',
         description: 'Search Bakya silver rings, kolusu, chains, bracelets and pendants.',
     });
@@ -185,95 +185,97 @@ export default async function SearchPage(props: Props) {
 
     return (
         <>
-        {cleanDisplayQuery && (
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(searchResultsPageSchema(cleanDisplayQuery)) }}
-            />
-        )}
-        <div className="search-page min-h-screen bg-gray-50 pt-32 pb-24">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className={`grid ${showSidebar ? 'grid-cols-1 md:grid-cols-[260px_1fr]' : 'grid-cols-1'} gap-8 items-start`}>
+            {cleanDisplayQuery && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(searchResultsPageSchema(cleanDisplayQuery)) }}
+                />
+            )}
+            <div className="search-page min-h-screen bg-gray-50 pt-32 pb-24">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className={`grid ${showSidebar ? 'grid-cols-1 md:grid-cols-[260px_1fr]' : 'grid-cols-1'} gap-8 items-start`}>
 
-                    {showSidebar && (
-                        <FilterSidebar
-                            filters={filters}
-                            collections={collections}
-                            currentParams={searchParams as Record<string, string | string[] | undefined>}
-                        />
-                    )}
+                        {showSidebar && (
+                            <FilterSidebar
+                                filters={filters}
+                                collections={collections}
+                                currentParams={searchParams as Record<string, string | string[] | undefined>}
+                            />
+                        )}
 
-                    <main className="flex-1 min-w-0">
-                        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b gap-4">
-                            <div>
-                                <h1 className="text-4xl font-serif text-gray-900 mb-2">
-                                    Search results for &ldquo;{cleanDisplayQuery}&rdquo;
-                                </h1>
-                                <p className="text-gray-500 text-sm">
-                                    Showing {products.length || 0} {pageInfo.hasNextPage ? 'of many' : ''} products
-                                </p>
-                            </div>
-                            <SortDropdown />
-                        </div>
-
-                        <ActiveFilterBar />
-
-                        <Suspense fallback={<div>Loading...</div>}>
-                            {products.length === 0 ? (
-                                <div className="text-center py-24 bg-white rounded-lg border border-gray-100 shadow-sm flex flex-col items-center">
-                                    <p className="text-gray-500 mb-2 text-lg">
-                                        No products found for &ldquo;{cleanDisplayQuery}&rdquo;
+                        <main className="flex-1 min-w-0">
+                            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b gap-4">
+                                <div>
+                                    <h1 className="text-4xl font-serif text-gray-900 mb-2">
+                                        Search results for &ldquo;{cleanDisplayQuery}&rdquo;
+                                    </h1>
+                                    <p className="text-gray-500 text-sm">
+                                        Showing {products.length || 0} {pageInfo.hasNextPage ? 'of many' : ''} products
                                     </p>
-                                    <p className="text-gray-400 text-sm mb-8">
-                                        Try adjusting your filters or searching for something else
-                                    </p>
-                                    <div className="flex flex-wrap justify-center gap-2 mb-6">
-                                        {SUGGESTED_SEARCHES.map(term => (
-                                            <Link
-                                                key={term}
-                                                href={`/search?q=${encodeURIComponent(term)}`}
-                                                className="px-4 py-2 bg-stone-100 rounded-full text-sm text-stone-600 hover:bg-rose-50 hover:text-rose-600 transition-colors"
-                                            >
-                                                {term}
-                                            </Link>
-                                        ))}
-                                    </div>
-                                    <Link
-                                        href="/"
-                                        className="inline-block bg-rose-600 text-white px-8 py-3 rounded-full hover:bg-rose-700 transition font-medium"
-                                    >
-                                        Browse All Products
-                                    </Link>
                                 </div>
-                            ) : (
-                                <>
-                                    <script
-                                        type="application/ld+json"
-                                        dangerouslySetInnerHTML={{
-                                            __html: JSON.stringify({
-                                                '@context': 'https://schema.org',
-                                                '@type': 'ItemList',
-                                                'itemListElement': products.map((product: any, index: number) => ({
-                                                    '@type': 'ListItem',
-                                                    position: index + 1,
-                                                    url: `${SITE.domain}${getProductUrl(product.handle)}`
-                                                }))
-                                            })
-                                        }}
-                                    />
-                                    <InfiniteProductGrid
-                                        initialProducts={products}
-                                        initialPageInfo={pageInfo}
-                                        searchQuery={dslQuery}
-                                        serializedFilters={serializedFilters}
-                                    />
-                                </>
-                            )}
-                        </Suspense>
-                    </main>
+                                <SortDropdown />
+                            </div>
+
+                            <ActiveFilterBar />
+
+                            <Suspense fallback={<div>Loading...</div>}>
+                                {products.length === 0 ? (
+                                    <div className="text-center py-24 bg-white rounded-lg border border-gray-100 shadow-sm flex flex-col items-center">
+                                        <p className="text-gray-500 mb-2 text-lg">
+                                            No products found for &ldquo;{cleanDisplayQuery}&rdquo;
+                                        </p>
+                                        <p className="text-gray-400 text-sm mb-8">
+                                            Try adjusting your filters or searching for something else
+                                        </p>
+                                        <div className="flex flex-wrap justify-center gap-2 mb-6">
+                                            {SUGGESTED_SEARCHES.map(term => (
+                                                <Link
+                                                    key={term}
+                                                    href={`/search?q=${encodeURIComponent(term)}`}
+                                                    className="px-4 py-2 bg-stone-100 rounded-full text-sm text-stone-600 hover:bg-rose-50 hover:text-rose-600 transition-colors"
+                                                >
+                                                    {term}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                        <Link
+                                            href="/"
+                                            className="inline-block bg-rose-600 text-white px-8 py-3 rounded-full hover:bg-rose-700 transition font-medium"
+                                        >
+                                            Browse All Products
+                                        </Link>
+                                    </div>
+                                ) : (
+                                    <>
+                                        <script
+                                            type="application/ld+json"
+                                            dangerouslySetInnerHTML={{
+                                                __html: JSON.stringify({
+                                                    '@context': 'https://schema.org',
+                                                    '@type': 'ItemList',
+                                                    'itemListElement': products.map((product: any, index: number) => ({
+                                                        '@type': 'ListItem',
+                                                        position: index + 1,
+                                                        url: `${SITE.domain}${getProductUrl(product.handle)}`
+                                                    }))
+                                                })
+                                            }}
+                                        />
+                                        <InfiniteProductGrid
+                                            initialProducts={products}
+                                            initialPageInfo={pageInfo}
+                                            searchQuery={dslQuery}
+                                            serializedFilters={serializedFilters}
+                                        />
+                                    </>
+                                )}
+                            </Suspense>
+                        </main>
+                    </div>
                 </div>
             </div>
-        </div>
         </>
     );
 }
+
+
